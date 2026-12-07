@@ -1,37 +1,39 @@
 from rest_framework import serializers
 
-from .dates import user_today
 from .models import GrowthArea, Habit, HabitLog, Prompt, PromptPack
 
 
-class OwnedPrimaryKeyRelatedField(serializers.PrimaryKeyRelatedField):
-    """Only lets a user point at records they own.
-    This stops someone attaching their habit to another person's growth area."""
-
-    def get_queryset(self):
-        queryset = super().get_queryset()
-        request = self.context.get('request')
-        if request is None or not request.user.is_authenticated:
-            return queryset.none()
-        return queryset.filter(owner=request.user)
+def must_be_mine(thing, request):
+    """Stops a person from linking to something that belongs to someone else."""
+    if thing.owner != request.user:
+        raise serializers.ValidationError('That item was not found.')
+    return thing
 
 
-class PackPromptSerializer(serializers.ModelSerializer):
-    text = serializers.CharField(source='question_text', read_only=True)
+def area_prompts(area):
+    """All the questions for a growth area: the built-in ones, then the person's own."""
+    prompts = []
+    if area.pack_id:
+        prompts.extend(area.pack.prompts.all())
+    prompts.extend(area.custom_prompts.filter(owner=area.owner))
+    return prompts
 
-    class Meta:
-        model = Prompt
-        fields = ['id', 'text']
 
+# ---------- The eight built-in growth areas (read only) ----------
 
 class PromptPackSerializer(serializers.ModelSerializer):
-    identitySuggestion = serializers.CharField(source='identity_suggestion', read_only=True)
-    prompts = PackPromptSerializer(many=True, read_only=True)
+    identitySuggestion = serializers.CharField(source='identity_suggestion')
+    prompts = serializers.SerializerMethodField()
 
     class Meta:
         model = PromptPack
         fields = ['key', 'title', 'identitySuggestion', 'prompts']
 
+    def get_prompts(self, pack):
+        return [{'id': p.id, 'text': p.question_text} for p in pack.prompts.all()]
+
+
+# ---------- A person's growth areas, habits and own questions ----------
 
 class GrowthAreaSerializer(serializers.ModelSerializer):
     identityStatement = serializers.CharField(source='identity_statement', required=False, allow_blank=True)
@@ -46,27 +48,27 @@ class GrowthAreaSerializer(serializers.ModelSerializer):
         fields = ['id', 'title', 'identityStatement', 'packKey', 'archived', 'prompts']
 
     def get_prompts(self, area):
-        items = []
-        if area.pack_id:
-            for prompt in area.pack.prompts.all():
-                items.append({'id': prompt.id, 'text': prompt.question_text, 'builtIn': True})
-        for prompt in area.custom_prompts.all():
-            items.append({'id': prompt.id, 'text': prompt.question_text, 'builtIn': False})
-        return items
+        return [
+            {'id': p.id, 'text': p.question_text, 'builtIn': p.pack_id is not None}
+            for p in area_prompts(area)
+        ]
 
 
 class HabitSerializer(serializers.ModelSerializer):
-    growthAreaId = OwnedPrimaryKeyRelatedField(source='growth_area', queryset=GrowthArea.objects.all())
+    growthAreaId = serializers.PrimaryKeyRelatedField(source='growth_area', queryset=GrowthArea.objects.all())
     tinyVersion = serializers.CharField(source='two_minute_version', required=False, allow_blank=True)
 
     class Meta:
         model = Habit
         fields = ['id', 'growthAreaId', 'name', 'tinyVersion', 'cue', 'reward', 'archived']
 
+    def validate_growthAreaId(self, area):
+        return must_be_mine(area, self.context['request'])
+
 
 class PromptSerializer(serializers.ModelSerializer):
-    """The user's own custom questions."""
-    growthAreaId = OwnedPrimaryKeyRelatedField(source='growth_area', queryset=GrowthArea.objects.all())
+    """The person's own custom questions."""
+    growthAreaId = serializers.PrimaryKeyRelatedField(source='growth_area', queryset=GrowthArea.objects.all())
     text = serializers.CharField(source='question_text')
     sortOrder = serializers.IntegerField(source='sort_order', required=False, min_value=0)
 
@@ -74,21 +76,48 @@ class PromptSerializer(serializers.ModelSerializer):
         model = Prompt
         fields = ['id', 'growthAreaId', 'text', 'sortOrder']
 
+    def validate_growthAreaId(self, area):
+        return must_be_mine(area, self.context['request'])
+
+
+# ---------- Ticking a habit ----------
 
 class HabitLogSerializer(serializers.ModelSerializer):
-    habitId = OwnedPrimaryKeyRelatedField(source='habit', queryset=Habit.objects.all())
+    habitId = serializers.PrimaryKeyRelatedField(source='habit', queryset=Habit.objects.all())
     date = serializers.DateField(source='log_date')
     reason = serializers.CharField(source='skip_reason', required=False, allow_blank=True, allow_null=True)
 
     class Meta:
         model = HabitLog
         fields = ['id', 'habitId', 'date', 'status', 'reason']
-        validators = []  # we handle "one log per habit per day" ourselves
+        validators = []  # saving the same habit and day again must update, not complain
 
-    def validate_date(self, value):
-        today = user_today(self.context['request'].user)
-        if value > today:
-            raise serializers.ValidationError('That day has not happened yet.')
-        if (today - value).days > 7:
-            raise serializers.ValidationError('You can fill in up to 7 days back.')
-        return value
+    def validate_habitId(self, habit):
+        return must_be_mine(habit, self.context['request'])
+
+
+# ---------- What the Today page sends when saving ----------
+
+def text_field():
+    return serializers.CharField(max_length=5000, allow_blank=True, required=False, trim_whitespace=False)
+
+
+class EntryInputSerializer(serializers.Serializer):
+    rating = serializers.IntegerField(min_value=1, max_value=5, allow_null=True, required=False)
+    mood = serializers.CharField(max_length=30, allow_blank=True, required=False)
+    bestPart = text_field()
+    worstPart = text_field()
+    learned = text_field()
+    failedToLearn = text_field()
+    doDifferently = text_field()
+
+
+class AnswerInputSerializer(serializers.Serializer):
+    promptId = serializers.IntegerField()
+    answer = serializers.CharField(max_length=5000, allow_blank=True, trim_whitespace=False)
+
+
+class TodayInputSerializer(serializers.Serializer):
+    date = serializers.DateField(required=False)
+    entry = EntryInputSerializer(required=False)
+    answers = AnswerInputSerializer(many=True, required=False)

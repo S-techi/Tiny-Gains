@@ -1,15 +1,16 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
-from .today_views import TodayView
 from .views import (
     GrowthAreaViewSet,
     HabitLogView,
     HabitViewSet,
     PromptPackViewSet,
     PromptViewSet,
+    TodayView,
 )
 
+# The router creates the usual addresses (list, create, edit, delete) for each of these
 router = SimpleRouter()
 router.register('growth-areas', GrowthAreaViewSet, basename='growth-area')
 router.register('habits', HabitViewSet, basename='habit')
