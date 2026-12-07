@@ -1,0 +1,41 @@
+[data-bs-theme='dark'] {
+  --tg-bg: #151A17;
+  --tg-surface: #1E2521;
+  --tg-surface-alt: #262E29;
+  --tg-border: #34403A;
+  --tg-text: #ECE8DE;
+  --tg-text-muted: #A9B0A6;
+  --tg-sidebar: #101512;
+  --tg-sidebar-text: #E8E3D6;
+  --tg-primary: #7DB99A;
+  --tg-primary-hover: #94C9AC;
+  --tg-primary-soft: #243A2F;
+  --tg-accent: #E6AE55;
+  --tg-accent-soft: #3A3020;
+  --tg-plan: #86A9DB;
+  --tg-plan-soft: #22324A;
+  --tg-done: #6FC092;
+  --tg-partly: #E6AE55;
+  --tg-skipped: #D69A7C;
+  --tg-skipped-soft: #3A2B24;
+  --tg-focus: #8DB8FF;
+
+  --tg-heat-0: #262E29;
+  --tg-heat-1: #2A4538;
+  --tg-heat-2: #35664F;
+  --tg-heat-3: #4A8C6E;
+  --tg-heat-4: #7DB99A;
+}
+
+/* Green buttons need dark text in dark mode so they stay readable */
+[data-bs-theme='dark'] .btn-primary {
+  --bs-btn-color: #11201A;
+  --bs-btn-hover-color: #11201A;
+  --bs-btn-active-color: #11201A;
+  --bs-btn-disabled-color: #11201A;
+}
+
+[data-bs-theme='dark'] .btn-outline-primary {
+  --bs-btn-hover-color: #11201A;
+  --bs-btn-active-color: #11201A;
+}

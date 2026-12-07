@@ -1,0 +1,256 @@
+ .tg-auth {
+  display: flex;
+  min-height: 100vh;
+  background: var(--tg-bg);
+}
+
+/* ---------- Left green panel ---------- */
+.tg-auth-panel {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 45%;
+  max-width: 640px;
+  background: var(--tg-sidebar);
+  color: var(--tg-sidebar-text);
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tg-auth-panel::before,
+.tg-auth-panel::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tg-sidebar-text) 7%, transparent);
+  pointer-events: none;
+}
+
+.tg-auth-panel::before {
+  width: 360px;
+  height: 360px;
+  right: -140px;
+  top: -120px;
+}
+
+.tg-auth-panel::after {
+  width: 260px;
+  height: 260px;
+  left: -100px;
+  bottom: -90px;
+}
+
+.tg-auth-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tg-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--tg-sidebar-text);
+  text-decoration: none;
+}
+
+.tg-auth-brand:hover {
+  color: var(--tg-sidebar-text);
+}
+
+.tg-auth-brand i {
+  font-size: 1.75rem;
+  color: var(--tg-accent);
+}
+
+.tg-auth-quote {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1.35;
+  max-width: 440px;
+  margin: 0 0 32px;
+  color: var(--tg-sidebar-text);
+}
+
+.tg-auth-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.tg-auth-points li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+}
+
+.tg-auth-points .tg-point-icon {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--tg-sidebar-text) 12%, transparent);
+  color: var(--tg-accent);
+  font-size: 1.15rem;
+}
+
+.tg-auth-note {
+  font-size: 0.875rem;
+  margin: 0;
+  color: color-mix(in srgb, var(--tg-sidebar-text) 80%, transparent);
+}
+
+/* ---------- Right form side ---------- */
+.tg-auth-form-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.tg-auth-mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--tg-primary);
+  text-decoration: none;
+}
+
+.tg-auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--tg-surface);
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  padding: 40px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.tg-auth-card h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.tg-auth-sub {
+  color: var(--tg-text-muted);
+  margin-bottom: 28px;
+}
+
+.tg-label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  color: var(--tg-text);
+}
+
+.tg-input {
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--tg-border);
+  background: var(--tg-bg);
+  color: var(--tg-text);
+  padding: 8px 14px;
+}
+
+.tg-input:focus {
+  background: var(--tg-surface);
+  border-color: var(--tg-primary);
+  box-shadow: 0 0 0 3px var(--tg-primary-soft);
+}
+
+.input-group .tg-input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.tg-input-error {
+  border-color: var(--tg-skipped);
+}
+
+.tg-error {
+  color: var(--tg-skipped);
+  font-size: 0.875rem;
+  margin-top: 6px;
+}
+
+.tg-form-error {
+  background: var(--tg-skipped-soft);
+  color: var(--tg-text);
+  border-left: 4px solid var(--tg-skipped);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.tg-password-toggle {
+  border: 1px solid var(--tg-border);
+  border-left: 0;
+  background: var(--tg-bg);
+  border-radius: 0 10px 10px 0;
+  min-width: 48px;
+  color: var(--tg-text-muted);
+}
+
+.tg-password-toggle:hover {
+  color: var(--tg-primary);
+}
+
+.tg-auth-card .btn-primary {
+  min-height: 48px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.tg-auth-switch {
+  margin: 24px 0 0;
+  text-align: center;
+  color: var(--tg-text-muted);
+}
+
+.tg-auth-switch a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tg-auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.tg-privacy {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--tg-text-muted);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 991px) {
+  .tg-auth-panel {
+    display: none;
+  }
+
+  .tg-auth-mobile-brand {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .tg-auth-card {
+    padding: 28px 20px;
+  }
+}

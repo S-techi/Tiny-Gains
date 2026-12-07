@@ -1,0 +1,88 @@
+:root {
+  --tg-bg: #F8F4EC;
+  --tg-surface: #FFFFFF;
+  --tg-surface-alt: #F1EBDF;
+  --tg-border: #E4DCCB;
+  --tg-text: #26302B;
+  --tg-text-muted: #5F675F;
+  --tg-sidebar: #2E4A3F;
+  --tg-sidebar-text: #F3EEE2;
+  --tg-primary: #3E6B56;
+  --tg-primary-hover: #325846;
+  --tg-primary-soft: #DDEAE2;
+  --tg-accent: #D9962F;
+  --tg-accent-soft: #F8E9CC;
+  --tg-plan: #4A6FA5;
+  --tg-plan-soft: #E1E9F4;
+  --tg-done: #3E8A5F;
+  --tg-partly: #D9962F;
+  --tg-skipped: #B9785A;
+  --tg-skipped-soft: #F3E3DA;
+  --tg-focus: #1F5FBF;
+
+  --tg-heat-0: #EDE7DA;
+  --tg-heat-1: #CFE3D6;
+  --tg-heat-2: #9FCAB0;
+  --tg-heat-3: #5FA582;
+  --tg-heat-4: #2F7455;
+
+  /* Make Bootstrap use our colours */
+  --bs-body-bg: var(--tg-bg);
+  --bs-body-color: var(--tg-text);
+  --bs-border-color: var(--tg-border);
+  --bs-link-color: var(--tg-primary);
+  --bs-link-hover-color: var(--tg-primary-hover);
+  --bs-primary: var(--tg-primary);
+  --bs-body-font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6, .tg-heading {
+  font-family: 'Lora', Georgia, serif;
+  color: var(--tg-text);
+}
+
+a {
+  color: var(--tg-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tg-focus);
+  outline-offset: 2px;
+}
+
+.btn {
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--tg-primary);
+  --bs-btn-border-color: var(--tg-primary);
+  --bs-btn-hover-bg: var(--tg-primary-hover);
+  --bs-btn-hover-border-color: var(--tg-primary-hover);
+  --bs-btn-active-bg: var(--tg-primary-hover);
+  --bs-btn-active-border-color: var(--tg-primary-hover);
+  --bs-btn-disabled-bg: var(--tg-primary);
+  --bs-btn-disabled-border-color: var(--tg-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--tg-primary);
+  --bs-btn-border-color: var(--tg-primary);
+  --bs-btn-hover-bg: var(--tg-primary);
+  --bs-btn-hover-border-color: var(--tg-primary);
+  --bs-btn-active-bg: var(--tg-primary-hover);
+  --bs-btn-active-border-color: var(--tg-primary-hover);
+}
+
+.tg-center-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tg-text-muted);
+}

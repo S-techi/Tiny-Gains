@@ -1,0 +1,58 @@
+import { useLocation } from 'react-router-dom'
+import { useTheme } from '../context/ThemeContext.jsx'
+
+export const PAGE_TITLES = {
+  '/today': 'Today',
+  '/plan': 'Plan',
+  '/progress': 'Progress',
+  '/diary': 'Diary',
+  '/journal': 'Journal',
+  '/habits': 'My habits',
+  '/settings': 'Settings',
+  '/support': 'Buy me a coffee',
+}
+
+export function titleFor(pathname) {
+  const match = Object.keys(PAGE_TITLES).find((path) => pathname.startsWith(path))
+  return match ? PAGE_TITLES[match] : 'Tiny Gains'
+}
+
+function TopBar() {
+  const { pathname } = useLocation()
+  const { theme, toggleTheme } = useTheme()
+
+  const today = new Date().toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  })
+
+  // The real streak arrives in the next section. Until then it honestly shows 0.
+  const streak = 0
+
+  return (
+    <header className="tg-topbar">
+      <div className="tg-topbar-title">
+        <h1>{titleFor(pathname)}</h1>
+        <span className="tg-topbar-date">{today}</span>
+      </div>
+
+      <div className="tg-topbar-right">
+        <span className="tg-streak-chip">
+          <i className="bi bi-fire" aria-hidden="true"></i>
+          {streak} {streak === 1 ? 'day' : 'days'}
+        </span>
+        <button
+          type="button"
+          className="tg-icon-btn"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          <i className={`bi ${theme === 'dark' ? 'bi-sun' : 'bi-moon'}`} aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+  )
+}
+
+export default TopBar
