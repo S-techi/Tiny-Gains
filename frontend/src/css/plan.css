@@ -1,0 +1,239 @@
+.tg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- The three steps ---------- */
+.tg-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+.tg-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 18px 8px 10px;
+  border: 1px solid var(--tg-border);
+  border-radius: 999px;
+  background: var(--tg-surface);
+  color: var(--tg-text);
+}
+
+.tg-step.current {
+  background: var(--tg-primary-soft);
+  border-color: var(--tg-primary);
+  font-weight: 600;
+}
+
+.tg-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tg-surface-alt);
+  font-size: 0.9rem;
+}
+
+.tg-step.current .tg-step-num {
+  background: var(--tg-primary);
+  color: var(--tg-on-primary);
+}
+
+/* ---------- Step 1: last week's score ---------- */
+.tg-look {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 16px 0 24px;
+}
+
+.tg-ring {
+  --pct: 0%;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--tg-primary) var(--pct), var(--tg-surface-alt) 0);
+}
+
+.tg-ring span {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--tg-surface);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.7rem;
+}
+
+/* ---------- Step 2: carry over ---------- */
+.tg-carry {
+  padding: 16px 0;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-carry:first-of-type {
+  border-top: 0;
+}
+
+.tg-carry .form-select,
+.tg-carry .form-control {
+  max-width: 320px;
+  margin-top: 12px;
+}
+
+/* ---------- Step 3: the board ---------- */
+.tg-board-wrap {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.tg-board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(140px, 1fr));
+  gap: 12px;
+  min-width: 1020px;
+}
+
+.tg-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  background: var(--tg-surface);
+}
+
+.tg-column header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.tg-column header span {
+  font-size: 0.85rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tg-task {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--tg-surface-alt);
+}
+
+.tg-task-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tg-task-title {
+  word-break: break-word;
+}
+
+.tg-task.done .tg-task-title {
+  text-decoration: line-through;
+  color: var(--tg-text-muted);
+}
+
+.tg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.tg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px 2px 4px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--tg-text);
+}
+
+.tg-badge.carried {
+  background: var(--tg-accent-soft);
+}
+
+.tg-badge.later {
+  background: var(--tg-plan-soft);
+}
+
+.tg-task-tools {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.tg-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tg-text-muted);
+}
+
+.tg-tool:hover:not(:disabled) {
+  background: var(--tg-surface);
+  color: var(--tg-text);
+}
+
+.tg-tool:disabled {
+  opacity: 0.35;
+}
+
+.tg-add .form-control {
+  min-height: 40px;
+  font-size: 0.95rem;
+}
+
+.tg-warn {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-board-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tg-confirmed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--tg-done);
+}

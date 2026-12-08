@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
 import { useTheme } from '../context/ThemeContext.jsx'
 
 export const PAGE_TITLES = {
@@ -19,6 +20,7 @@ export function titleFor(pathname) {
 
 function TopBar() {
   const { pathname } = useLocation()
+  const { streak } = useAuth() // your real streak, shared from the Today page
   const { theme, toggleTheme } = useTheme()
 
   const today = new Date().toLocaleDateString('en-GB', {
@@ -26,9 +28,6 @@ function TopBar() {
     day: 'numeric',
     month: 'long',
   })
-
-  // The real streak arrives in the next section. Until then it honestly shows 0.
-  const streak = 0
 
   return (
     <header className="tg-topbar">

@@ -3,6 +3,7 @@ import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
 import Today from './pages/Today.jsx'
+import Plan from './pages/Plan.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
@@ -22,7 +23,7 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route path="/today" element={<Today />} />
-          <Route path="/plan" element={<ComingSoon title="Plan your week" icon="bi-calendar-week" />} />
+          <Route path="/plan" element={<Plan />} />
           <Route path="/progress" element={<ComingSoon title="Your progress" icon="bi-graph-up" />} />
           <Route path="/diary" element={<ComingSoon title="Your monthly diary" icon="bi-journal-richtext" />} />
           <Route path="/journal" element={<ComingSoon title="Your journal" icon="bi-journal-text" />} />

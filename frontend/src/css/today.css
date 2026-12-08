@@ -1,0 +1,237 @@
+/* Text on green buttons: white in light mode, dark in dark mode */
+:root {
+  --tg-on-primary: #FFFFFF;
+}
+[data-bs-theme='dark'] {
+  --tg-on-primary: #11201A;
+}
+
+.tg-muted {
+  color: var(--tg-text-muted);
+}
+
+/* ---------- Progress line at the top ---------- */
+.tg-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: var(--tg-primary-soft);
+  color: var(--tg-text);
+}
+
+.tg-progress i {
+  font-size: 1.3rem;
+  color: var(--tg-primary);
+}
+
+.tg-saved {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--tg-plan);
+  border-radius: 10px;
+  background: var(--tg-plan-soft);
+}
+
+.tg-day-picker {
+  width: auto;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--tg-border);
+  background-color: var(--tg-surface);
+  color: var(--tg-text);
+}
+
+/* ---------- Habits ---------- */
+.tg-habit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-habit:first-of-type {
+  border-top: 0;
+}
+
+.tg-habit-name {
+  font-weight: 500;
+}
+
+.tg-habit-meta {
+  font-size: 0.875rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-status-group {
+  display: flex;
+  gap: 8px;
+}
+
+.tg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--tg-border);
+  border-radius: 10px;
+  background: var(--tg-surface);
+  color: var(--tg-text);
+  font-size: 0.95rem;
+}
+
+.tg-status:hover {
+  background: var(--tg-surface-alt);
+}
+
+/* The chosen button gets its colour, its icon and its word */
+.tg-status.done.selected {
+  background: var(--tg-primary);
+  border-color: var(--tg-primary);
+  color: var(--tg-on-primary);
+  font-weight: 600;
+}
+
+.tg-status.partly.selected {
+  background: var(--tg-accent-soft);
+  border-color: var(--tg-partly);
+  font-weight: 600;
+}
+
+.tg-status.skipped.selected {
+  background: var(--tg-skipped-soft);
+  border-color: var(--tg-skipped);
+  font-weight: 600;
+}
+
+.tg-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex-basis: 100%;
+}
+
+/* Small round choices: reasons and moods */
+.tg-chip {
+  min-height: 40px;
+  padding: 4px 16px;
+  border: 1px solid var(--tg-border);
+  border-radius: 999px;
+  background: var(--tg-surface);
+  color: var(--tg-text);
+  font-size: 0.95rem;
+}
+
+.tg-chip:hover {
+  background: var(--tg-surface-alt);
+}
+
+.tg-chip.selected {
+  background: var(--tg-primary-soft);
+  border-color: var(--tg-primary);
+  font-weight: 600;
+}
+
+/* ---------- Reflection ---------- */
+.tg-rating {
+  display: flex;
+  gap: 12px;
+}
+
+.tg-rating-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--tg-border);
+  border-radius: 50%;
+  background: var(--tg-surface);
+  color: var(--tg-text);
+  font-size: 1.1rem;
+}
+
+.tg-rating-btn:hover {
+  background: var(--tg-surface-alt);
+}
+
+.tg-rating-btn.selected {
+  background: var(--tg-primary);
+  border-color: var(--tg-primary);
+  color: var(--tg-on-primary);
+  font-weight: 600;
+}
+
+.tg-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tg-textarea {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+/* ---------- Right column ---------- */
+.tg-sticky {
+  position: sticky;
+  top: 88px;
+}
+
+.tg-streak-card {
+  text-align: center;
+}
+
+.tg-streak-number {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--tg-primary);
+}
+
+.tg-week {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.tg-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tg-surface-alt);
+  color: var(--tg-text-muted);
+  font-size: 0.9rem;
+}
+
+.tg-day.today {
+  background: var(--tg-primary);
+  color: var(--tg-on-primary);
+  box-shadow: 0 0 0 3px var(--tg-accent);
+}
+
+.tg-identity {
+  background: var(--tg-surface-alt);
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+}

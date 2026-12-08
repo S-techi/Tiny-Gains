@@ -1,3 +1,293 @@
-from django.shortcuts import render
+"""
+The workers of the planning app: weekly plans and their tasks.
+Sections: 1) small helpers  2) how a plan looks to React  3) closing a week  4) the views
+"""
+from datetime import timedelta
 
-# Create your views here.
+from django.db import transaction
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from django.utils.dateparse import parse_date
+from rest_framework.exceptions import ValidationError
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from habits.views import user_today
+
+from .models import Task, WeeklyPlan
+
+
+# ---------- 1. Small helpers ----------
+
+def monday_of(day):
+    """The Monday of the week a date falls in."""
+    return day - timedelta(days=day.weekday())
+
+
+def read_week_start(text):
+    """The week in the address must be a real date, and a Monday."""
+    try:
+        day = parse_date(text)
+    except ValueError:
+        day = None
+    if day is None or day.weekday() != 0:
+        raise ValidationError({'detail': 'A week must start on a Monday, like 2026-12-07.'})
+    return day
+
+
+def date_in_week(value, week_start):
+    """A task's day must fall inside the week."""
+    try:
+        day = parse_date(str(value or ''))
+    except ValueError:
+        day = None
+    if day is None or not (week_start <= day <= week_start + timedelta(days=6)):
+        raise ValidationError({'detail': 'That day is not in this week.'})
+    return day
+
+
+def clean_title(value):
+    title = str(value or '').strip()
+    if not title:
+        raise ValidationError({'detail': 'Please write what you plan to do.'})
+    if len(title) > 200:
+        raise ValidationError({'detail': 'Please keep it under 200 characters.'})
+    return title
+
+
+# ---------- 2. How a plan looks to React ----------
+
+def counted_tasks(tasks):
+    """Tasks that count towards the score: planned on Sunday, and not let go."""
+    return [task for task in tasks if not task.added_later and task.status != Task.DROPPED]
+
+
+def score_of(tasks):
+    """Done divided by planned, as a whole percentage. None when nothing counts."""
+    counted = counted_tasks(tasks)
+    if not counted:
+        return None
+    done = len([task for task in counted if task.status == Task.DONE])
+    return int(done * 100 / len(counted) + 0.5)
+
+
+def task_payload(task):
+    return {
+        'id': task.id,
+        'title': task.title,
+        'plannedDate': task.planned_date.isoformat(),
+        'status': task.status,
+        'addedLater': task.added_later,
+        'carryCount': task.carry_count,
+        'isWin': task.is_win,
+    }
+
+
+def plan_payload(user, week_start):
+    """Everything React needs to show one week. A week with no plan yet is just empty."""
+    plan = WeeklyPlan.objects.filter(owner=user, week_start=week_start).first()
+    tasks = list(plan.tasks.all()) if plan else []
+    week_end = week_start + timedelta(days=6)
+
+    # Once the week is closed the saved score is final. Before that it is live,
+    # and only exists once the plan has been confirmed.
+    if plan and plan.closed_at:
+        score = plan.score
+    elif plan and plan.confirmed_at:
+        score = score_of(tasks)
+    else:
+        score = None
+
+    counted = counted_tasks(tasks)
+    return {
+        'weekStart': week_start.isoformat(),
+        'weekEnd': week_end.isoformat(),
+        'confirmed': bool(plan and plan.confirmed_at),
+        'closed': bool(plan and plan.closed_at),
+        'ended': user_today(user) >= week_end,  # a week can only be closed once it is over
+        'score': score,
+        'tasksPlanned': len(counted),
+        'tasksDone': len([task for task in counted if task.status == Task.DONE]),
+        'review': {
+            'easiest': plan.review_easiest if plan else '',
+            'hardest': plan.review_hardest if plan else '',
+            'adjustment': plan.review_adjustment if plan else '',
+        },
+        'tasks': [task_payload(task) for task in tasks],
+    }
+
+
+# ---------- 3. Closing a week (the Sunday review) ----------
+
+def close_week(user, plan, decisions, review):
+    """Work out the score, and carry the unfinished tasks into next week.
+
+    decisions says what to do with each unfinished task:
+    keep (same day next week), move (another day), smaller (new title), letgo (drop it).
+    """
+    next_start = plan.week_start + timedelta(days=7)
+    next_plan, _ = WeeklyPlan.objects.get_or_create(owner=user, week_start=next_start)
+
+    for task in plan.tasks.filter(status=Task.PLANNED):
+        choice = decisions.get(task.id, {})
+        action = choice.get('action', 'keep')
+
+        if action == 'letgo':
+            task.status = Task.DROPPED  # let go on purpose, so it does not count against the score
+            task.save(update_fields=['status'])
+            continue
+
+        # Anything else: it was not done this week, and a copy moves on to next week
+        task.status = Task.NOT_DONE
+        task.save(update_fields=['status'])
+
+        new_date = next_start + timedelta(days=task.planned_date.weekday())
+        new_title = task.title
+        if action == 'move':
+            new_date = date_in_week(choice.get('date'), next_start)
+        elif action == 'smaller':
+            new_title = clean_title(choice.get('title'))
+
+        Task.objects.create(
+            owner=user,
+            plan=next_plan,
+            planned_date=new_date,
+            title=new_title,
+            carried_from=task,
+            carry_count=task.carry_count + 1,
+        )
+
+    plan.score = score_of(list(plan.tasks.all())) if plan.confirmed_at else None
+    plan.closed_at = timezone.now()
+    plan.review_easiest = str(review.get('easiest', ''))[:2000]
+    plan.review_hardest = str(review.get('hardest', ''))[:2000]
+    plan.review_adjustment = str(review.get('adjustment', ''))[:2000]
+    plan.save()
+
+
+# ---------- 4. The views ----------
+
+class NowView(APIView):
+    """Which weeks matter today. On Sundays we plan the coming week, otherwise this week."""
+
+    def get(self, request):
+        today = user_today(request.user)
+        this_week = monday_of(today)
+        next_week = this_week + timedelta(days=7)
+        plan_week = next_week if today.weekday() == 6 else this_week
+        return Response({
+            'today': today.isoformat(),
+            'thisWeek': this_week.isoformat(),
+            'nextWeek': next_week.isoformat(),
+            'planWeek': plan_week.isoformat(),
+        })
+
+
+class WeekView(APIView):
+    def get(self, request, start):
+        return Response(plan_payload(request.user, read_week_start(start)))
+
+
+class WeekTasksView(APIView):
+    def post(self, request, start):
+        """Add a task to a week."""
+        week_start = read_week_start(start)
+        title = clean_title(request.data.get('title'))
+        planned_date = date_in_week(request.data.get('plannedDate'), week_start)
+
+        plan, _ = WeeklyPlan.objects.get_or_create(owner=request.user, week_start=week_start)
+        if plan.closed_at:
+            raise ValidationError({'detail': 'That week is closed.'})
+
+        Task.objects.create(
+            owner=request.user,
+            plan=plan,
+            planned_date=planned_date,
+            title=title,
+            added_later=plan.confirmed_at is not None,  # added after confirming
+        )
+        return Response(plan_payload(request.user, week_start), status=201)
+
+
+class TaskView(APIView):
+    def patch(self, request, task_id):
+        """Tick a task, rename it, move it to another day of the same week, or mark it a win."""
+        task = get_object_or_404(Task.objects.select_related('plan'), id=task_id, owner=request.user)
+        plan = task.plan
+        if plan.closed_at:
+            raise ValidationError({'detail': 'That week is closed.'})
+
+        data = request.data
+        if 'title' in data:
+            task.title = clean_title(data['title'])
+        if 'plannedDate' in data:
+            task.planned_date = date_in_week(data['plannedDate'], plan.week_start)
+        if 'status' in data:
+            if data['status'] not in (Task.PLANNED, Task.DONE):
+                raise ValidationError({'detail': 'A task can only be marked done or not done.'})
+            task.status = data['status']
+        if 'isWin' in data:
+            task.is_win = bool(data['isWin'])
+        task.save()
+
+        return Response(plan_payload(request.user, plan.week_start))
+
+    def delete(self, request, task_id):
+        """Remove a task. Tasks in a confirmed plan stay, and are let go on Sunday."""
+        task = get_object_or_404(Task.objects.select_related('plan'), id=task_id, owner=request.user)
+        plan = task.plan
+        if plan.closed_at:
+            raise ValidationError({'detail': 'That week is closed.'})
+        if plan.confirmed_at and not task.added_later:
+            raise ValidationError({
+                'detail': 'This task is part of your confirmed plan. You can let it go on Sunday.',
+            })
+
+        week_start = plan.week_start
+        task.delete()
+        return Response(plan_payload(request.user, week_start))
+
+
+class ConfirmWeekView(APIView):
+    def post(self, request, start):
+        """Confirm the plan. From now on, new tasks are 'added later' and do not change the score."""
+        week_start = read_week_start(start)
+        plan = WeeklyPlan.objects.filter(owner=request.user, week_start=week_start).first()
+        if plan is None or not plan.tasks.exists():
+            raise ValidationError({'detail': 'Add at least one task before you confirm your plan.'})
+        if plan.closed_at:
+            raise ValidationError({'detail': 'That week is closed.'})
+
+        if plan.confirmed_at is None:
+            plan.confirmed_at = timezone.now()
+            plan.save(update_fields=['confirmed_at'])
+        return Response(plan_payload(request.user, week_start))
+
+
+class CloseWeekView(APIView):
+    def post(self, request, start):
+        """The Sunday review: save the score and carry unfinished tasks into next week."""
+        week_start = read_week_start(start)
+        user = request.user
+        if user_today(user) < week_start + timedelta(days=6):
+            raise ValidationError({'detail': 'This week is not over yet. You can close it on Sunday.'})
+
+        raw = request.data.get('decisions') or []
+        if not isinstance(raw, list):
+            raise ValidationError({'detail': 'Decisions must be a list.'})
+        decisions = {}
+        for item in raw:
+            try:
+                decisions[int(item['taskId'])] = item
+            except (KeyError, TypeError, ValueError):
+                raise ValidationError({'detail': 'Each decision needs a taskId.'})
+
+        review = request.data.get('review') or {}
+
+        # Either everything is saved, or nothing is
+        with transaction.atomic():
+            plan, _ = WeeklyPlan.objects.get_or_create(owner=user, week_start=week_start)
+            if plan.closed_at is None:  # closing twice must never carry tasks twice
+                close_week(user, plan, decisions, review)
+
+        return Response(plan_payload(user, week_start))
