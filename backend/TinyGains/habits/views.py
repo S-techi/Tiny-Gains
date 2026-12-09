@@ -115,7 +115,7 @@ ENTRY_FIELDS = {
 
 
 def showed_up_dates(user):
-    """Days the person showed up: a habit marked Done or Partly, or a reflection with something written."""
+    """Days the person showed up: a habit marked Done or Partly, a task marked done, or a reflection with something written."""
     dates = set(
         HabitLog.objects.filter(owner=user, status__in=['done', 'partly'])
         .values_list('log_date', flat=True)
@@ -132,6 +132,11 @@ def showed_up_dates(user):
     dates |= set(
         PromptAnswer.objects.filter(owner=user).exclude(answer_text='')
         .values_list('daily_entry__entry_date', flat=True)
+    )
+    # A finished task counts as showing up, on the day it was planned for
+    dates |= set(
+        Task.objects.filter(owner=user, status=Task.DONE)
+        .values_list('planned_date', flat=True)
     )
     return dates
 
@@ -186,22 +191,29 @@ def build_today(user, day):
     days_shown_up = showed_up_dates(user)
     days_before_today = len([d for d in days_shown_up if d < today])
 
+    # 5. The tasks planned for this day, and the numbers for its week
+    day_tasks = sort_tasks(list(
+        Task.objects.filter(owner=user, planned_date=day).exclude(status=Task.DROPPED)
+    ))
+    plan = WeeklyPlan.objects.filter(owner=user, week_start=monday_of(day)).first()
+    week_planned, week_done, week_score = week_numbers(plan)
+
     return {
         'date': day.isoformat(),
         'isToday': day == today,
         'dayNumber': days_before_today + 1,  # "Day 12" means today is your 12th day
         'streak': calculate_streak(days_shown_up, today),
-        'tasks': [],  # filled in when the weekly planner is built
+        'tasks': [task_payload(task) for task in day_tasks],
         'habits': habits,
         'entry': entry_data,
         'area': area_data,
         'progress': {
             'habitsDone': len([h for h in habits if h['status'] == 'done']),
             'habitsTotal': len(habits),
-            'tasksDone': 0,
-            'tasksTotal': 0,
+            'tasksDone': len([task for task in day_tasks if task.status == Task.DONE]),
+            'tasksTotal': len(day_tasks),
         },
-        'week': {'tasksPlanned': 0, 'tasksDone': 0, 'scoreSoFar': None},
+        'week': {'tasksPlanned': week_planned, 'tasksDone': week_done, 'scoreSoFar': week_score},
     }
 
 

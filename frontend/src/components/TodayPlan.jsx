@@ -71,7 +71,7 @@ function TodayPlan({ tasks, date, isToday, onChanged }) {
                 type="checkbox"
                 className="form-check-input"
                 checked={task.status === 'done'}
-                disabled={busy}
+                disabled={busy || task.status === 'notDone'}
                 onChange={() =>
                   run(() => updateTask(task.id, { status: task.status === 'done' ? 'planned' : 'done' }))
                 }
@@ -93,6 +93,11 @@ function TodayPlan({ tasks, date, isToday, onChanged }) {
                   {task.addedLater && (
                     <span className="tg-badge later">
                       <i className="bi bi-plus" aria-hidden="true"></i>Added later
+                    </span>
+                  )}
+                  {task.status === 'notDone' && (
+                    <span className="tg-badge missed">
+                      <i className="bi bi-dash" aria-hidden="true"></i>Moved on
                     </span>
                   )}
                 </div>
