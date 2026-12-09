@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { getToday, saveToday, setHabitStatus } from '../api/today.js'
+import TodayPlan from '../components/TodayPlan.jsx'
 
 // ---------- Fixed lists used on the page ----------
 
@@ -256,6 +257,20 @@ function Today() {
       }))
     }
   }
+    // ----- Tasks: ask Django again for the tasks, the progress line, the week and the streak -----
+
+  async function refreshPlan() {
+    const fresh = await getToday(viewDate)
+    setData((old) => ({
+      ...old,
+      tasks: fresh.tasks,
+      week: fresh.week,
+      streak: fresh.streak,
+      dayNumber: fresh.dayNumber,
+      progress: fresh.progress,
+    }))
+    setStreak(fresh.streak)
+  }
 
   // ----- Picking another day -----
 
@@ -347,12 +362,12 @@ function Today() {
       <div className="row g-4">
         {/* ----- Left column ----- */}
         <div className="col-lg-8">
-          <section className="tg-card mb-4">
-            <h2>Today's plan</h2>
-            <p className="tg-muted m-0">
-              Your planned tasks will appear here once weekly planning is ready. You will plan your week on Sunday.
-            </p>
-          </section>
+          <TodayPlan
+            tasks={data.tasks}
+            date={data.date}
+            isToday={data.isToday}
+            onChanged={refreshPlan}
+          />
 
           <section className="tg-card mb-4">
             <h2>Your habits</h2>
@@ -461,7 +476,13 @@ function Today() {
                   </span>
                 ))}
               </div>
-              <p className="tg-muted mb-0">Your weekly score appears once you have planned your week.</p>
+                            <p className="tg-muted mb-0">
+                {data.week.tasksPlanned > 0
+                  ? `${data.week.tasksDone} of ${data.week.tasksPlanned} planned tasks done${
+                      data.week.scoreSoFar !== null ? ` · ${data.week.scoreSoFar}%` : ''
+                    }`
+                  : 'Your weekly score appears once you have planned your week.'}
+              </p>
             </section>
 
             {area?.identityStatement && (

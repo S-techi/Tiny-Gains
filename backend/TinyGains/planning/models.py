@@ -24,11 +24,11 @@ class WeeklyPlan(models.Model):
 
 
 class Task(models.Model):
-    """One thing planned for one day."""
+    """One thing planned for one day, with an optional time."""
     PLANNED = 'planned'    # not finished yet
     DONE = 'done'
-    NOT_DONE = 'notDone'   # the week closed and it was not finished
-    DROPPED = 'dropped'    # let go on Sunday, on purpose
+    NOT_DONE = 'notDone'   # it was not finished and has moved on
+    DROPPED = 'dropped'    # let go on purpose
     STATUS_CHOICES = [
         (PLANNED, 'Planned'),
         (DONE, 'Done'),
@@ -39,9 +39,10 @@ class Task(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='tasks')
     plan = models.ForeignKey(WeeklyPlan, on_delete=models.CASCADE, related_name='tasks')
     planned_date = models.DateField()
+    planned_time = models.TimeField(null=True, blank=True)  # optional, like 08:30
     title = models.CharField(max_length=200)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default=PLANNED)
-    added_later = models.BooleanField(default=False)   # added after the plan was confirmed
+    added_later = models.BooleanField(default=False)   # added for a day that had already started
     carried_from = models.ForeignKey(
         'self', null=True, blank=True, on_delete=models.SET_NULL, related_name='carried_to',
     )

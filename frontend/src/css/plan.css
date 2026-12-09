@@ -237,3 +237,157 @@
   font-weight: 600;
   color: var(--tg-done);
 }
+
+/* ---------- Adding tasks to a day ---------- */
+.tg-add-open {
+  width: 100%;
+  min-height: 40px;
+  border: 1px dashed var(--tg-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tg-text-muted);
+}
+
+.tg-add-open:hover {
+  background: var(--tg-surface-alt);
+  color: var(--tg-text);
+}
+
+.tg-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tg-add-form .form-control {
+  min-height: 40px;
+  font-size: 0.9rem;
+}
+
+.tg-add-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.tg-add-buttons .btn {
+  min-height: 38px;
+}
+
+.tg-time-label {
+  font-size: 0.8rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-time {
+  font-size: 0.9rem;
+}
+
+.tg-task-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-column.today {
+  border-color: var(--tg-primary);
+}
+
+.tg-task.moved .tg-task-title {
+  color: var(--tg-text-muted);
+}
+
+.tg-badge.missed {
+  background: var(--tg-skipped-soft);
+}
+
+.tg-task-tools {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.tg-board .tg-tool {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- The Today page card ---------- */
+.tg-today-tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tg-today-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-today-task:first-child {
+  border-top: 0;
+}
+
+.tg-today-task-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tg-today-task.done .tg-today-title {
+  text-decoration: line-through;
+  color: var(--tg-text-muted);
+}
+
+.tg-today-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-tool.win {
+  color: var(--tg-accent);
+}
+
+.tg-wrap {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--tg-surface-alt);
+}
+
+.tg-wrap-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-wrap-row:first-of-type {
+  border-top: 0;
+}
+
+.tg-quick-add {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tg-quick-row input[type='text'] {
+  flex: 1;
+  min-width: 180px;
+}
+
+.tg-quick-row .tg-time {
+  max-width: 150px;
+}

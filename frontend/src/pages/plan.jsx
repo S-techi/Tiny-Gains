@@ -233,24 +233,36 @@ function CarryOver({ week, planStart, decisions, onChange, busy, onFinish }) {
 
 // ---------- Step 3: The board ----------
 
-function Board({ week, planStart, onAdd, onToggle, onMove, onDelete, onConfirm }) {
-  const [drafts, setDrafts] = useState({}) // the words typed in each day's box
+function Board({ week, planStart, today, onAdd, onToggle, onMove, onTime, onDelete, onConfirm }) {
+  const [openDay, setOpenDay] = useState(null)         // the day whose add form is open
+  const [draft, setDraft] = useState({ title: '', time: '' }) // what is being typed in that form
+  const [editingTime, setEditingTime] = useState(null) // the task whose time is being changed
   const locked = week.closed
   const visible = week.tasks.filter((task) => task.status !== 'dropped')
 
-  function submit(date) {
-    const title = (drafts[date] || '').trim()
+  async function submit(date) {
+    const title = draft.title.trim()
     if (!title) return
-    setDrafts((old) => ({ ...old, [date]: '' }))
-    onAdd(title, date)
+    const added = await onAdd(title, date, draft.time)
+    if (added) setDraft({ title: '', time: '' }) // the form stays open so you can add more
   }
 
   return (
     <>
       {locked && <div className="tg-notice">This week is closed, so it can only be read.</div>}
+
+      {!locked && !week.confirmed && (
+        <div className="tg-notice">
+          Add as many tasks as you like to each day, with a time if you want one. You do not need to fill
+          every day. Add what you know, then press Confirm plan.
+        </div>
+      )}
+
       {week.confirmed && !locked && (
         <div className="tg-notice">
-          Your plan is confirmed. Tasks you add now are marked Added later, and they do not change your score.
+          Your plan is confirmed. You can keep adding tasks for days that have not started yet, and they
+          still count. Tasks you add for today or earlier days are marked Added later, and they do not change
+          your score.
         </div>
       )}
 
@@ -260,7 +272,11 @@ function Board({ week, planStart, onAdd, onToggle, onMove, onDelete, onConfirm }
             const date = addDays(planStart, index)
             const tasks = visible.filter((task) => task.plannedDate === date)
             return (
-              <section className="tg-column" key={date} aria-label={name}>
+              <section
+                className={`tg-column${date === today ? ' today' : ''}`}
+                key={date}
+                aria-label={name}
+              >
                 <header>
                   <strong>{name}</strong>
                   <span>{shortDate(date)}</span>
@@ -271,88 +287,170 @@ function Board({ week, planStart, onAdd, onToggle, onMove, onDelete, onConfirm }
                 )}
 
                 <ul className="tg-tasks">
-                  {tasks.map((task) => (
-                    <li key={task.id} className={`tg-task${task.status === 'done' ? ' done' : ''}`}>
-                      <div className="tg-task-main">
-                        {week.confirmed && (
-                          <input
-                            type="checkbox"
-                            className="form-check-input"
-                            checked={task.status === 'done'}
-                            disabled={locked}
-                            onChange={() => onToggle(task)}
-                            aria-label={`Mark done: ${task.title}`}
-                          />
-                        )}
-                        <span className="tg-task-title">{task.title}</span>
-                      </div>
-
-                      {(task.carryCount > 0 || task.addedLater) && (
-                        <div className="tg-badges">
-                          {task.carryCount > 0 && (
-                            <span className="tg-badge carried">
-                              <i className="bi bi-arrow-right-short" aria-hidden="true"></i>Carried ×{task.carryCount}
-                            </span>
+                  {tasks.map((task) => {
+                    const movedOn = task.status === 'notDone'
+                    return (
+                      <li
+                        key={task.id}
+                        className={`tg-task${task.status === 'done' ? ' done' : ''}${movedOn ? ' moved' : ''}`}
+                      >
+                        <div className="tg-task-main">
+                          {week.confirmed && (
+                            <input
+                              type="checkbox"
+                              className="form-check-input"
+                              checked={task.status === 'done'}
+                              disabled={locked || movedOn}
+                              onChange={() => onToggle(task)}
+                              aria-label={`Mark done: ${task.title}`}
+                            />
                           )}
-                          {task.addedLater && (
-                            <span className="tg-badge later">
-                              <i className="bi bi-plus" aria-hidden="true"></i>Added later
-                            </span>
-                          )}
+                          <span className="tg-task-title">{task.title}</span>
                         </div>
-                      )}
 
-                      {!locked && (
-                        <div className="tg-task-tools">
-                          <button
-                            type="button"
-                            className="tg-tool"
-                            aria-label={`Move ${task.title} to the day before`}
-                            disabled={task.plannedDate === planStart}
-                            onClick={() => onMove(task, -1)}
-                          >
-                            <i className="bi bi-chevron-left" aria-hidden="true"></i>
-                          </button>
-                          <button
-                            type="button"
-                            className="tg-tool"
-                            aria-label={`Move ${task.title} to the day after`}
-                            disabled={task.plannedDate === addDays(planStart, 6)}
-                            onClick={() => onMove(task, 1)}
-                          >
-                            <i className="bi bi-chevron-right" aria-hidden="true"></i>
-                          </button>
-                          {(!week.confirmed || task.addedLater) && (
+                        {editingTime === task.id ? (
+                          <input
+                            type="time"
+                            className="form-control tg-input tg-time mt-1"
+                            autoFocus
+                            defaultValue={task.plannedTime || ''}
+                            aria-label={`Time for ${task.title}`}
+                            onBlur={(event) => {
+                              if ((event.target.value || null) !== task.plannedTime) {
+                                onTime(task, event.target.value)
+                              }
+                              setEditingTime(null)
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Enter') event.target.blur()
+                            }}
+                          />
+                        ) : (
+                          task.plannedTime && (
+                            <span className="tg-task-time">
+                              <i className="bi bi-clock" aria-hidden="true"></i> {task.plannedTime}
+                            </span>
+                          )
+                        )}
+
+                        {(task.carryCount > 0 || task.addedLater || movedOn) && (
+                          <div className="tg-badges">
+                            {task.carryCount > 0 && (
+                              <span className="tg-badge carried">
+                                <i className="bi bi-arrow-right-short" aria-hidden="true"></i>Carried ×{task.carryCount}
+                              </span>
+                            )}
+                            {task.addedLater && (
+                              <span className="tg-badge later">
+                                <i className="bi bi-plus" aria-hidden="true"></i>Added later
+                              </span>
+                            )}
+                            {movedOn && (
+                              <span className="tg-badge missed">
+                                <i className="bi bi-dash" aria-hidden="true"></i>Not done
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        {!locked && !movedOn && (
+                          <div className="tg-task-tools">
                             <button
                               type="button"
                               className="tg-tool"
-                              aria-label={`Remove ${task.title}`}
-                              onClick={() => onDelete(task)}
+                              aria-label={`Move ${task.title} to the day before`}
+                              disabled={task.plannedDate === planStart}
+                              onClick={() => onMove(task, -1)}
                             >
-                              <i className="bi bi-x-lg" aria-hidden="true"></i>
+                              <i className="bi bi-chevron-left" aria-hidden="true"></i>
                             </button>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                  ))}
+                            <button
+                              type="button"
+                              className="tg-tool"
+                              aria-label={`Move ${task.title} to the day after`}
+                              disabled={task.plannedDate === addDays(planStart, 6)}
+                              onClick={() => onMove(task, 1)}
+                            >
+                              <i className="bi bi-chevron-right" aria-hidden="true"></i>
+                            </button>
+                            <button
+                              type="button"
+                              className="tg-tool"
+                              aria-label={`${task.plannedTime ? 'Change' : 'Set'} the time for ${task.title}`}
+                              onClick={() => setEditingTime(task.id)}
+                            >
+                              <i className="bi bi-clock" aria-hidden="true"></i>
+                            </button>
+                            {(!week.confirmed || task.addedLater || task.plannedDate > today) && (
+                              <button
+                                type="button"
+                                className="tg-tool"
+                                aria-label={`Remove ${task.title}`}
+                                onClick={() => onDelete(task)}
+                              >
+                                <i className="bi bi-x-lg" aria-hidden="true"></i>
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </li>
+                    )
+                  })}
                 </ul>
 
-                {!locked && (
-                  <div className="tg-add">
-                    <input
-                      type="text"
-                      className="form-control tg-input"
-                      placeholder="+ Add task"
-                      aria-label={`Add a task for ${name}`}
-                      value={drafts[date] || ''}
-                      onChange={(event) => setDrafts((old) => ({ ...old, [date]: event.target.value }))}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter') submit(date)
+                {!locked &&
+                  (openDay === date ? (
+                    <div className="tg-add-form">
+                      <input
+                        type="text"
+                        className="form-control tg-input"
+                        placeholder="What will you do?"
+                        aria-label={`New task for ${name}`}
+                        autoFocus
+                        value={draft.title}
+                        onChange={(event) => setDraft((old) => ({ ...old, title: event.target.value }))}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') submit(date)
+                        }}
+                      />
+                      <label className="tg-time-label" htmlFor={`time-${date}`}>Time (optional)</label>
+                      <input
+                        id={`time-${date}`}
+                        type="time"
+                        className="form-control tg-input tg-time"
+                        value={draft.time}
+                        onChange={(event) => setDraft((old) => ({ ...old, time: event.target.value }))}
+                      />
+                      <div className="tg-add-buttons">
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          disabled={!draft.title.trim()}
+                          onClick={() => submit(date)}
+                        >
+                          Add
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-outline-primary btn-sm"
+                          onClick={() => setOpenDay(null)}
+                        >
+                          Close
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="tg-add-open"
+                      onClick={() => {
+                        setOpenDay(date)
+                        setDraft({ title: '', time: '' })
                       }}
-                    />
-                  </div>
-                )}
+                    >
+                      <i className="bi bi-plus-lg" aria-hidden="true"></i> Add task
+                    </button>
+                  ))}
               </section>
             )
           })}
@@ -434,13 +532,15 @@ function Plan() {
     setParams(next)
   }
 
-  // Run a change on the server, then show the updated week
+  // Run a change on the server, then show the updated week. Returns true when it worked.
   async function run(action) {
     setError('')
     try {
       setPlanWeek(await action())
+      return true
     } catch (err) {
       setError(err.message)
+      return false
     }
   }
 
@@ -474,7 +574,7 @@ function Plan() {
 
   // ----- What to show -----
 
-  if (!planWeek || !reviewWeek) {
+  if (!planWeek || !reviewWeek || !info) {
     if (error) {
       return (
         <div className="tg-card tg-empty">
@@ -490,7 +590,7 @@ function Plan() {
 
   const requested = Number(params.get('step'))
   const step = [1, 2, 3].includes(requested) ? requested : reviewWeek.tasks.length > 0 ? 1 : 3
-  const isSunday = info ? new Date(info.today + 'T00:00:00').getDay() === 0 : false
+  const isSunday = new Date(info.today + 'T00:00:00').getDay() === 0
 
   return (
     <>
@@ -501,24 +601,22 @@ function Plan() {
             Planning {shortDate(planWeek.weekStart)} to {shortDate(planWeek.weekEnd)}
           </div>
         </div>
-        {info && (
-          <div className="tg-chips" role="group" aria-label="Which week to plan">
-            <button
-              type="button"
-              className={`tg-chip${planStart === info.thisWeek ? ' selected' : ''}`}
-              onClick={() => setParams({ week: info.thisWeek })}
-            >
-              This week
-            </button>
-            <button
-              type="button"
-              className={`tg-chip${planStart === info.nextWeek ? ' selected' : ''}`}
-              onClick={() => setParams({ week: info.nextWeek })}
-            >
-              Next week
-            </button>
-          </div>
-        )}
+        <div className="tg-chips" role="group" aria-label="Which week to plan">
+          <button
+            type="button"
+            className={`tg-chip${planStart === info.thisWeek ? ' selected' : ''}`}
+            onClick={() => setParams({ week: info.thisWeek })}
+          >
+            This week
+          </button>
+          <button
+            type="button"
+            className={`tg-chip${planStart === info.nextWeek ? ' selected' : ''}`}
+            onClick={() => setParams({ week: info.nextWeek })}
+          >
+            Next week
+          </button>
+        </div>
       </div>
 
       {isSunday && (
@@ -552,9 +650,11 @@ function Plan() {
         <Board
           week={planWeek}
           planStart={planStart}
-          onAdd={(title, plannedDate) => run(() => addTask(planStart, { title, plannedDate }))}
+          today={info.today}
+          onAdd={(title, plannedDate, plannedTime) => run(() => addTask({ title, plannedDate, plannedTime }))}
           onToggle={(task) => run(() => updateTask(task.id, { status: task.status === 'done' ? 'planned' : 'done' }))}
-          onMove={(task, step) => run(() => updateTask(task.id, { plannedDate: addDays(task.plannedDate, step) }))}
+          onMove={(task, days) => run(() => updateTask(task.id, { plannedDate: addDays(task.plannedDate, days) }))}
+          onTime={(task, value) => run(() => updateTask(task.id, { plannedTime: value || null }))}
           onDelete={(task) => run(() => deleteTask(task.id))}
           onConfirm={() => run(() => confirmWeek(planStart))}
         />
