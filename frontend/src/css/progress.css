@@ -1,0 +1,295 @@
+/* ---------- The four number cards ---------- */
+
+.tg-stat {
+  height: 100%;
+}
+
+.tg-stat-label {
+  font-size: 0.88rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-stat-value {
+  margin: 4px 0;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.tg-stat-caption {
+  font-size: 0.85rem;
+  color: var(--tg-text-muted);
+}
+
+/* ---------- The trend message above the chart ---------- */
+
+.tg-trend {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-left: 5px solid var(--tg-plan);
+  border-radius: 10px;
+  background: var(--tg-plan-soft);
+}
+
+.tg-trend i {
+  margin-top: 2px;
+  font-size: 1.4rem;
+}
+
+.tg-trend.rising {
+  border-left-color: var(--tg-done);
+  background: var(--tg-primary-soft);
+}
+
+.tg-trend.steady {
+  border-left-color: var(--tg-plan);
+  background: var(--tg-plan-soft);
+}
+
+.tg-trend.falling {
+  border-left-color: var(--tg-skipped);
+  background: var(--tg-skipped-soft);
+}
+
+/* ---------- The charts ---------- */
+
+.tg-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.tg-chart text {
+  fill: var(--tg-text-muted);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.tg-chart-grid {
+  stroke: var(--tg-border);
+  stroke-width: 1;
+}
+
+.tg-chart-goal {
+  stroke: var(--tg-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+}
+
+.tg-chart-line {
+  fill: none;
+  stroke: var(--tg-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tg-chart-dot {
+  fill: var(--tg-primary);
+  stroke: var(--tg-surface);
+  stroke-width: 2;
+}
+
+.tg-chart-dot.open {
+  fill: var(--tg-surface);
+  stroke: var(--tg-primary);
+  stroke-width: 3;
+}
+
+.tg-chart .tg-chart-value {
+  fill: var(--tg-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The daily bars */
+
+.tg-bar {
+  fill: var(--tg-primary);
+}
+
+.tg-bar.zero {
+  fill: var(--tg-border);
+}
+
+.tg-bar.none {
+  fill: none;
+  stroke: var(--tg-border);
+  stroke-dasharray: 3 3;
+}
+
+.tg-chart .tg-today-label {
+  fill: var(--tg-text);
+  font-weight: 600;
+}
+
+/* ---------- The calendar garden ---------- */
+
+.tg-garden {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 6px;
+}
+
+.tg-garden-months {
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-garden-months span {
+  white-space: nowrap;
+}
+
+.tg-garden-rows {
+  display: grid;
+  grid-template-rows: repeat(7, 26px);
+  gap: 6px;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-garden-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 26px);
+  gap: 6px;
+}
+
+.tg-heat {
+  min-width: 0;
+  border-radius: 6px;
+  background: var(--tg-heat-0);
+}
+
+.tg-heat.level-1 {
+  background: var(--tg-heat-1);
+}
+
+.tg-heat.level-2 {
+  background: var(--tg-heat-2);
+}
+
+.tg-heat.level-3 {
+  background: var(--tg-heat-3);
+}
+
+.tg-heat.level-4 {
+  background: var(--tg-heat-4);
+}
+
+.tg-heat.future {
+  border: 1px dashed var(--tg-border);
+  background: transparent;
+}
+
+.tg-garden-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-garden-legend .tg-heat {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+/* ---------- Milestones ---------- */
+
+.tg-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tg-milestone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 12px;
+  border-radius: 12px;
+  background: var(--tg-surface-alt);
+  color: var(--tg-text-muted);
+  text-align: center;
+}
+
+.tg-milestone i {
+  font-size: 1.6rem;
+}
+
+.tg-milestone span {
+  font-size: 0.85rem;
+}
+
+.tg-milestone.reached {
+  background: var(--tg-accent-soft);
+  color: var(--tg-text);
+}
+
+.tg-milestone.reached i {
+  color: var(--tg-accent);
+}
+
+/* ---------- The celebration and the "what needs to change" list ---------- */
+
+.tg-celebrate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--tg-accent);
+  border-radius: 12px;
+  background: var(--tg-accent-soft);
+}
+
+.tg-celebrate i {
+  font-size: 1.4rem;
+  color: var(--tg-accent);
+}
+
+.tg-celebrate span {
+  flex: 1;
+}
+
+.tg-needs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-needs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--tg-surface-alt);
+}
+
+.tg-needs i {
+  margin-top: 2px;
+  font-size: 1.1rem;
+  color: var(--tg-accent);
+}
+
+@media (max-width: 767.98px) {
+  .tg-milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

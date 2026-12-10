@@ -77,6 +77,35 @@ function Question({ id, label, value, onChange, onBlur }) {
   )
 }
 
+// The save status and a Save button, shown right under the writing boxes
+function SaveRow({ state, message, onSave }) {
+  let text = 'Everything you write here is saved for you as you type.'
+  let icon = 'bi-cloud-check'
+  if (state === 'saving') {
+    text = 'Saving...'
+    icon = 'bi-arrow-repeat'
+  }
+  if (state === 'saved') {
+    text = 'Saved just now'
+    icon = 'bi-check-circle'
+  }
+  if (state === 'error') {
+    text = `Could not save. ${message}`
+    icon = 'bi-exclamation-circle'
+  }
+
+  return (
+    <div className={`tg-saverow ${state}`}>
+      <span className="tg-saverow-text">
+        <i className={`bi ${icon}`} aria-hidden="true"></i> {text}
+      </span>
+      <button type="button" className="btn btn-primary" onClick={onSave} disabled={state === 'saving'}>
+        {state === 'error' ? 'Try again' : 'Save my day'}
+      </button>
+    </div>
+  )
+}
+
 // One habit with its Done / Partly / Skipped buttons
 function HabitRow({ habit, onChoose }) {
   const details = [habit.cue, habit.tinyVersion && `Tiny version: ${habit.tinyVersion}`]
@@ -138,9 +167,12 @@ function Today() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [saveState, setSaveState] = useState('') // '', 'saving', 'saved' or 'error'
+  const [saveMessage, setSaveMessage] = useState('') // why the last save failed
 
   const timer = useRef(null)                     // the "save in a moment" timer
   const pending = useRef({ entry: {}, answers: {} }) // changes not sent to Django yet
+  const retries = useRef(0)                       // how many times we tried again after a failure
+  const flushRef = useRef(null)                   // always points to the newest save function
 
   // Load the day whenever we open the page or pick another day
   useEffect(() => {
@@ -196,14 +228,23 @@ function Today() {
         progress: result.progress,
       }))
       setStreak(result.streak)
+      retries.current = 0
+      setSaveMessage('')
       setSaveState('saved')
-    } catch {
+    } catch (err) {
       // Your words stay on the page. Keep them waiting so the next save sends them too.
       pending.current = {
         entry: { ...changedEntry, ...pending.current.entry },
         answers: { ...changedAnswers, ...pending.current.answers },
       }
+      setSaveMessage(err.message || 'Something went wrong. Please try again.')
       setSaveState('error')
+
+      // Try again by itself a few times, in case the server was only busy for a moment
+      if (retries.current < 3) {
+        retries.current += 1
+        timer.current = setTimeout(flush, 5000)
+      }
     }
   }
 
@@ -225,6 +266,46 @@ function Today() {
     pending.current.answers[promptId] = value
     queueSave()
   }
+
+  // The "Save my day" button
+  async function saveNow() {
+    const waiting = Object.keys(pending.current.entry).length + Object.keys(pending.current.answers).length
+    if (waiting === 0) {
+      setSaveState('saved') // nothing is waiting, so everything is already saved
+      return
+    }
+    retries.current = 0
+    setSaveState('saving')
+    await flush()
+  }
+
+  // Keep a pointer to the newest save function, so the effects below always call the latest one
+  useEffect(() => {
+    flushRef.current = flush
+  })
+
+  // Save what is waiting when you leave the page or switch to another tab
+  useEffect(() => {
+    function waiting() {
+      return Object.keys(pending.current.entry).length + Object.keys(pending.current.answers).length
+    }
+    function onHide() {
+      if (document.visibilityState === 'hidden' && flushRef.current) flushRef.current()
+    }
+    function onLeave(event) {
+      if (waiting() > 0) {
+        event.preventDefault() // the browser asks "Leave site?", so nothing is lost by accident
+        event.returnValue = ''
+      }
+    }
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('beforeunload', onLeave)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('beforeunload', onLeave)
+      if (flushRef.current) flushRef.current() // leaving this page: send anything still waiting
+    }
+  }, [])
 
   // ----- Habits -----
 
@@ -257,7 +338,8 @@ function Today() {
       }))
     }
   }
-    // ----- Tasks: ask Django again for the tasks, the progress line, the week and the streak -----
+
+  // ----- Tasks: ask Django again for the tasks, the progress line, the week and the streak -----
 
   async function refreshPlan() {
     const fresh = await getToday(viewDate)
@@ -431,6 +513,8 @@ function Today() {
                 onBlur={flush}
               />
             ))}
+
+            <SaveRow state={saveState} message={saveMessage} onSave={saveNow} />
           </section>
 
           {area && (
@@ -446,6 +530,8 @@ function Today() {
                   onBlur={flush}
                 />
               ))}
+
+              <SaveRow state={saveState} message={saveMessage} onSave={saveNow} />
             </section>
           )}
         </div>
@@ -476,7 +562,7 @@ function Today() {
                   </span>
                 ))}
               </div>
-                            <p className="tg-muted mb-0">
+              <p className="tg-muted mb-0">
                 {data.week.tasksPlanned > 0
                   ? `${data.week.tasksDone} of ${data.week.tasksPlanned} planned tasks done${
                       data.week.scoreSoFar !== null ? ` · ${data.week.scoreSoFar}%` : ''

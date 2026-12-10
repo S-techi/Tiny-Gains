@@ -10,9 +10,10 @@ import './css/dark.css'
 import './css/auth.css'
 import './css/shell.css'
 
-
 import './css/today.css'
 import './css/plan.css'
+import './css/progress.css'
+import './css/dayview.css'
 import './index.css'
 
 import App from './App.jsx'

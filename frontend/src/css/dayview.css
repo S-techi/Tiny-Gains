@@ -1,0 +1,274 @@
+/* ---------- Saving: the status row under your writing (Today page) ---------- */
+
+.tg-saverow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-saverow-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tg-text-muted);
+}
+
+.tg-saverow.saved .tg-saverow-text i {
+  color: var(--tg-done);
+}
+
+.tg-saverow.error .tg-saverow-text {
+  color: var(--tg-text);
+}
+
+.tg-saverow.error .tg-saverow-text i {
+  color: var(--tg-skipped);
+}
+
+/* ---------- The week as seven wide rows (Plan page) ---------- */
+
+.tg-daytools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.tg-days {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tg-dayrow {
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  background: var(--tg-surface);
+  overflow: hidden;
+}
+
+.tg-dayrow.today {
+  border-color: var(--tg-primary);
+  box-shadow: 0 0 0 1px var(--tg-primary);
+}
+
+.tg-dayhead {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+}
+
+.tg-dayrow.past .tg-dayhead {
+  background: var(--tg-surface-alt);
+}
+
+.tg-daydate {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.tg-daydate strong {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.tg-daydate span {
+  font-size: 0.9rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-dayline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tg-daytag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--tg-text);
+  background: var(--tg-surface-alt);
+}
+
+.tg-daytag.now {
+  background: var(--tg-primary-soft);
+}
+
+.tg-daytag.next {
+  background: var(--tg-plan-soft);
+}
+
+.tg-daycount {
+  color: var(--tg-text-muted);
+}
+
+.tg-daybar {
+  max-width: 320px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--tg-surface-alt);
+  overflow: hidden;
+}
+
+.tg-dayrow.past .tg-daybar {
+  background: var(--tg-border);
+}
+
+.tg-daybar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tg-done);
+}
+
+.tg-dayopen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.tg-daybody {
+  padding: 8px 20px 20px;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-daynote {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-dayempty {
+  margin: 16px 0;
+}
+
+.tg-tasklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-taskrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--tg-surface-alt);
+}
+
+.tg-taskmain {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tg-taskmain .form-check-input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 3px;
+}
+
+.tg-tasktext {
+  min-width: 0;
+}
+
+.tg-taskrow .tg-task-title {
+  font-size: 1.02rem;
+  word-break: break-word;
+}
+
+.tg-taskrow.done .tg-task-title {
+  text-decoration: line-through;
+  color: var(--tg-text-muted);
+}
+
+.tg-taskmeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-taskmeta:empty {
+  display: none;
+}
+
+.tg-taskactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tg-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.88rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-act:hover:not(:disabled) {
+  background: var(--tg-surface);
+  color: var(--tg-text);
+}
+
+.tg-act:disabled {
+  opacity: 0.35;
+}
+
+.tg-dayadd {
+  padding-top: 8px;
+}
+
+.tg-dayadd-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tg-dayadd-title {
+  flex: 1 1 260px;
+}
+
+.tg-dayadd-row .tg-time {
+  flex: 0 0 150px;
+  width: 150px;
+}
+
+@media (max-width: 767.98px) {
+  .tg-dayhead {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
