@@ -24,4 +24,5 @@ urlpatterns = [
     path('api/', include('planning.urls')),
     path('api/', include('diary.urls')),
     path('api/support/', include('payments.urls')),
+
 ]

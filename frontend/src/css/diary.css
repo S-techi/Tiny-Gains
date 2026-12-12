@@ -1,0 +1,535 @@
+/* ---------- Left column: month list and search ---------- */
+
+.tg-diary-sidebar {
+  position: sticky;
+  top: 88px;
+}
+
+.tg-diary-nav-card {
+  padding: 20px;
+}
+
+.tg-diary-search-wrap {
+  position: relative;
+}
+
+.tg-diary-search-wrap i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tg-text-muted);
+  pointer-events: none;
+}
+
+.tg-diary-search {
+  padding-left: 40px;
+}
+
+.tg-diary-nav-heading {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tg-text-muted);
+}
+
+.tg-diary-months {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tg-diary-month-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  color: var(--tg-text);
+  text-decoration: none;
+}
+
+.tg-diary-month-link:hover {
+  background: var(--tg-surface-alt);
+  color: var(--tg-text);
+}
+
+.tg-diary-month-link.active {
+  background: var(--tg-primary-soft);
+  border-color: var(--tg-primary);
+}
+
+.tg-diary-month-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tg-diary-month-name {
+  font-weight: 600;
+}
+
+.tg-diary-month-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tg-accent-soft);
+  color: var(--tg-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.tg-diary-month-meta {
+  font-size: 0.84rem;
+  color: var(--tg-text-muted);
+}
+
+/* ---------- Right column: the notebook page ---------- */
+
+.tg-diary-paper {
+  padding: 36px 40px;
+}
+
+.tg-diary-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.tg-diary-toolbar-main {
+  flex: 1 1 280px;
+}
+
+.tg-diary-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.tg-diary-heading {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.tg-diary-writing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--tg-accent-soft);
+  color: var(--tg-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.tg-diary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tg-diary-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* ---------- Sections inside the notebook ---------- */
+
+.tg-diary-section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.tg-diary-section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.tg-diary-section h2 {
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+}
+
+.tg-diary-prose {
+  max-width: 68ch;
+  font-size: 1.03rem;
+  line-height: 1.65;
+}
+
+.tg-diary-stat {
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--tg-surface-alt);
+}
+
+.tg-diary-stat-value {
+  margin-top: 4px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+
+.tg-diary-stat-sub {
+  font-size: 1rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-diary-chart-box {
+  margin-top: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  background: var(--tg-bg);
+}
+
+/* ---------- Day by day ---------- */
+
+.tg-diary-days {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tg-diary-day {
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  background: var(--tg-bg);
+  overflow: hidden;
+  scroll-margin-top: 88px;
+}
+
+.tg-diary-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--tg-surface-alt);
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.tg-diary-day-title {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.tg-diary-day-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tg-diary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--tg-surface);
+  border: 1px solid var(--tg-border);
+  font-size: 0.88rem;
+}
+
+.tg-diary-pill i {
+  color: var(--tg-accent);
+}
+
+.tg-diary-day-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px 24px;
+}
+
+.tg-diary-subhead {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tg-text-muted);
+  margin-bottom: 10px;
+}
+
+.tg-diary-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tg-diary-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tg-diary-item-text {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.tg-diary-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tg-diary-status.done {
+  background: var(--tg-primary-soft);
+  color: var(--tg-text);
+}
+
+.tg-diary-status.done i {
+  color: var(--tg-done);
+}
+
+.tg-diary-status.partly {
+  background: var(--tg-accent-soft);
+  color: var(--tg-text);
+}
+
+.tg-diary-status.partly i {
+  color: var(--tg-partly);
+}
+
+.tg-diary-status.skipped {
+  background: var(--tg-skipped-soft);
+  color: var(--tg-text);
+}
+
+.tg-diary-status.skipped i {
+  color: var(--tg-skipped);
+}
+
+.tg-diary-status.neutral {
+  background: var(--tg-surface-alt);
+  color: var(--tg-text-muted);
+}
+
+.tg-diary-inline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.tg-diary-inline-badge.win {
+  background: var(--tg-accent-soft);
+}
+
+.tg-diary-inline-badge.win i {
+  color: var(--tg-accent);
+}
+
+.tg-diary-inline-badge.later {
+  background: var(--tg-plan-soft);
+}
+
+.tg-diary-inline-badge.carried {
+  background: var(--tg-accent-soft);
+}
+
+.tg-diary-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tg-diary-qa-q {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--tg-text-muted);
+  margin-bottom: 2px;
+}
+
+.tg-diary-qa-a {
+  white-space: pre-wrap;
+}
+
+/* ---------- Wins, misses, learned, looking back ---------- */
+
+.tg-diary-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tg-diary-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--tg-surface-alt);
+}
+
+.tg-diary-bullets i {
+  margin-top: 3px;
+  flex: none;
+  font-size: 1.05rem;
+}
+
+.tg-icon-win {
+  color: var(--tg-accent);
+}
+
+.tg-icon-done {
+  color: var(--tg-done);
+}
+
+.tg-icon-plan {
+  color: var(--tg-plan);
+}
+
+.tg-icon-skipped {
+  color: var(--tg-skipped);
+}
+
+.tg-diary-misses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tg-diary-lesson-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border-left: 4px solid var(--tg-skipped);
+  background: var(--tg-skipped-soft);
+}
+
+.tg-diary-lesson-box i {
+  margin-top: 2px;
+  color: var(--tg-accent);
+}
+
+.tg-diary-lookback {
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: var(--tg-surface-alt);
+}
+
+/* ---------- Month review (saved diary card + edit state) ---------- */
+
+.tg-diary-review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.tg-diary-review-head h2 {
+  margin-bottom: 4px;
+}
+
+.tg-diary-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tg-diary-saved-review {
+  padding: 24px 28px;
+  border-radius: 14px;
+  border-left: 5px solid var(--tg-primary);
+  background: var(--tg-surface-alt);
+}
+
+.tg-diary-saved-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--tg-primary-soft);
+  color: var(--tg-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tg-diary-saved-badge i {
+  color: var(--tg-done);
+}
+
+.tg-diary-privacy {
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-diary-mark {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--tg-accent-soft);
+  color: var(--tg-text);
+}
+
+/* ---------- Print / PDF stylesheet ---------- */
+
+@media print {
+  .tg-sidebar,
+  .tg-topbar,
+  .tg-diary-sidebar,
+  .tg-diary-actions,
+  .tg-diary-edit-btn,
+  .tg-saverow {
+    display: none !important;
+  }
+
+  .tg-shell-main {
+    margin-left: 0 !important;
+  }
+
+  .tg-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .tg-diary-paper {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .tg-diary-day {
+    break-inside: avoid;
+  }
+}

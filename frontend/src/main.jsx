@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
@@ -13,8 +13,11 @@ import './css/shell.css'
 import './css/today.css'
 import './css/plan.css'
 import './css/progress.css'
+import './css/diary.css'
 import './css/dayview.css'
+import './css/support.css'
 import './index.css'
+import './css/habits.css'
 
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'

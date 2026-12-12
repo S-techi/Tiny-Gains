@@ -5,11 +5,14 @@ import Signup from './pages/Signup.jsx'
 import Today from './pages/Today.jsx'
 import Plan from './pages/Plan.jsx'
 import Progress from './pages/Progress.jsx'
-import ComingSoon from './pages/ComingSoon.jsx'
+import Diary from './pages/Diary.jsx'
+import Support from './pages/Support.jsx'
+ 
 import NotFound from './pages/NotFound.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 import PublicOnlyRoute from './routes/PublicOnlyRoute.jsx'
 import AppShell from './layout/AppShell.jsx'
+import Habits from './pages/Habits.jsx'
 
 function App() {
   return (
@@ -26,20 +29,13 @@ function App() {
           <Route path="/today" element={<Today />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/progress" element={<Progress />} />
-          <Route path="/diary" element={<ComingSoon title="Your monthly diary" icon="bi-journal-richtext" />} />
-          <Route path="/journal" element={<ComingSoon title="Your journal" icon="bi-journal-text" />} />
-          <Route path="/habits" element={<ComingSoon title="My habits" icon="bi-check2-square" />} />
-          <Route path="/settings" element={<ComingSoon title="Settings" icon="bi-gear" />} />
-          <Route
-            path="/support"
-            element={
-              <ComingSoon
-                title="Buy the developer a coffee"
-                icon="bi-cup-hot"
-                message="The M-Pesa coffee page is coming soon. Thank you for the kindness."
-              />
-            }
-          />
+          <Route path="/diary" element={<Diary />} />
+          <Route path="/diary/:month" element={<Diary />} />
+          <Route path="/habits" element={<Habits />} />
+           
+        
+           
+          <Route path="/support" element={<Support />} />
         </Route>
       </Route>
 

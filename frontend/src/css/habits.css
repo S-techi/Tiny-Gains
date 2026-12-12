@@ -1,0 +1,199 @@
+/* ---------- My habits page ---------- */
+
+.tg-habits-limit {
+  margin: -8px 0 16px;
+}
+
+.tg-habits-status {
+  min-height: 0;
+}
+
+.tg-habits-status .tg-notice {
+  margin-bottom: 16px;
+}
+
+.tg-habits-hint {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--tg-text-muted);
+}
+
+/* One growth area */
+.tg-area-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tg-area-head h2 {
+  margin-bottom: 4px;
+}
+
+.tg-identity-line {
+  margin: 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  color: var(--tg-text-muted);
+}
+
+.tg-area-count {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--tg-primary-soft);
+  color: var(--tg-text);
+  font-size: 0.875rem;
+}
+
+.tg-area-empty {
+  margin: 0 0 16px;
+}
+
+.tg-area-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* The habit cards */
+.tg-habit-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.tg-habit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--tg-surface-alt);
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+}
+
+.tg-habit-card-name {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.tg-habit-card-details {
+  margin: 0 0 12px;
+  flex: 1;
+}
+
+.tg-habit-card-details > div {
+  margin-bottom: 8px;
+}
+
+.tg-habit-card-details dt {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--tg-text-muted);
+}
+
+.tg-habit-card-details dt i {
+  color: var(--tg-primary);
+  margin-right: 4px;
+}
+
+.tg-habit-card-details dd {
+  margin: 0;
+}
+
+.tg-habit-card-actions {
+  display: flex;
+  gap: 8px;
+  margin: 0 -12px -8px;
+}
+
+.tg-habit-card-actions .btn-link {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tg-habit-card-actions .btn-link:hover {
+  text-decoration: underline;
+}
+
+/* Windows that open over the page */
+.tg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--tg-text) 55%, transparent);
+}
+
+.tg-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 32px;
+  background: var(--tg-surface);
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--tg-text) 25%, transparent);
+}
+
+.tg-modal h2 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.tg-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Choosing a growth area */
+.tg-area-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tg-area-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--tg-border);
+  border-radius: 10px;
+  background: var(--tg-surface);
+  color: var(--tg-text);
+  font: inherit;
+}
+
+.tg-area-choice:hover {
+  background: var(--tg-surface-alt);
+}
+
+.tg-area-choice.selected {
+  border-color: var(--tg-primary);
+  background: var(--tg-primary-soft);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tg-area-choice {
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+}
