@@ -1,0 +1,217 @@
+/* Settings page: a tab list on the left, the chosen tab on the right */
+
+.tg-settings {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.tg-settings-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 88px;
+}
+
+.tg-settings-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: var(--tg-text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tg-settings-tab:hover {
+  background: var(--tg-surface-alt);
+  color: var(--tg-text);
+}
+
+.tg-settings-tab.active {
+  background: var(--tg-primary-soft);
+  color: var(--tg-text);
+}
+
+.tg-settings-body {
+  min-width: 0;
+}
+
+/* ---------- Reminders ---------- */
+
+.tg-set-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tg-set-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.tg-set-head h2 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+}
+
+.tg-set-head p {
+  margin: 0;
+}
+
+.tg-set-saved {
+  font-size: 0.875rem;
+  color: var(--tg-text-muted);
+  min-height: 1.4em;
+  white-space: nowrap;
+}
+
+.tg-set-title {
+  font-size: 1.1rem;
+  margin: 0 0 16px;
+}
+
+.tg-set-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-set-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.tg-set-when {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.tg-set-time {
+  flex: 0 0 140px;
+}
+
+.tg-set-time .form-control {
+  min-height: 44px;
+}
+
+.tg-set-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 0;
+  min-height: 44px;
+}
+
+.tg-set-switch .form-check-input {
+  float: none;
+  margin: 0;
+  width: 3rem;
+  height: 1.6rem;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.tg-set-switch .form-check-label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tg-set-state {
+  margin-left: 10px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--tg-text-muted);
+}
+
+.tg-set-help {
+  margin: 0;
+  font-size: 0.875rem;
+  max-width: 62ch;
+}
+
+.tg-set-note {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  min-height: 1.2em;
+}
+
+.tg-set-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--tg-primary-soft);
+}
+
+.tg-set-summary.off {
+  background: var(--tg-surface-alt);
+}
+
+.tg-set-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tg-set-buttons .btn {
+  min-height: 44px;
+}
+
+.tg-set-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--tg-skipped);
+  background: var(--tg-skipped-soft);
+  color: var(--tg-text);
+}
+
+.tg-set-error i {
+  color: var(--tg-skipped);
+}
+
+.tg-set-privacy {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.tg-set-message {
+  text-align: center;
+}
+
+.tg-set-message i {
+  font-size: 1.75rem;
+  color: var(--tg-text-muted);
+}
+
+.tg-set-skeleton {
+  height: 160px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: var(--tg-surface-alt);
+  animation: tg-set-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes tg-set-pulse {
+  50% { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-set-skeleton {
+    animation: none;
+  }
+}

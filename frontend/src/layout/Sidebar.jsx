@@ -9,9 +9,10 @@ const MAIN_LINKS = [
   { to: '/diary', label: 'Diary', icon: 'bi-journal-richtext' },
 ]
 
-const MORE_LINKS = [
+ const MORE_LINKS = [
   { to: '/habits', label: 'My habits', icon: 'bi-check2-square' },
-  ]
+  { to: '/settings', label: 'Settings', icon: 'bi-gear' },
+]
 
 const linkClass = ({ isActive }) => `tg-nav-link${isActive ? ' active' : ''}`
 

@@ -96,9 +96,25 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
+ # ---------- Reminders: email and push ----------
+# While developing, emails are printed in the terminal that runs the server.
+# For real email, put EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend and the
+# EMAIL_HOST, EMAIL_HOST_USER and EMAIL_HOST_PASSWORD values in the .env file.
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+EMAIL_HOST = os.getenv('EMAIL_HOST', '')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True') == 'True'
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'Tiny Gains <no-reply@tinygains.local>')
 
-# Emails are printed in the terminal while developing
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# The address of the React app, used for the links inside reminders
+FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
+
+# Web push. Make the keys with: python manage.py generate_vapid_keys
+VAPID_PUBLIC_KEY = os.getenv('VAPID_PUBLIC_KEY', '')
+VAPID_PRIVATE_KEY = os.getenv('VAPID_PRIVATE_KEY', '')
+VAPID_CLAIMS_EMAIL = os.getenv('VAPID_CLAIMS_EMAIL', 'mailto:admin@example.com')
 
 
 # React app (Vite) talks to this API. Use localhost, not 127.0.0.1, so cookies match.

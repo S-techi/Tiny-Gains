@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
@@ -7,6 +7,8 @@ import Plan from './pages/Plan.jsx'
 import Progress from './pages/Progress.jsx'
 import Diary from './pages/Diary.jsx'
 import Support from './pages/Support.jsx'
+import Settings from './pages/Settings.jsx'
+import Reminders from './pages/settings/Reminders.jsx'
  
 import NotFound from './pages/NotFound.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
@@ -32,6 +34,10 @@ function App() {
           <Route path="/diary" element={<Diary />} />
           <Route path="/diary/:month" element={<Diary />} />
           <Route path="/habits" element={<Habits />} />
+                    <Route path="/settings" element={<Settings />}>
+            <Route index element={<Navigate to="reminders" replace />} />
+            <Route path="reminders" element={<Reminders />} />
+          </Route>
            
         
            
