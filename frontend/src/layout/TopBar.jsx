@@ -7,9 +7,9 @@ export const PAGE_TITLES = {
   '/plan': 'Plan',
   '/progress': 'Progress',
   '/diary': 'Diary',
-  '/journal': 'Journal',
+  
   '/habits': 'My habits',
-  '/settings': 'Settings',
+  
   '/support': 'Buy me a coffee',
 }
 

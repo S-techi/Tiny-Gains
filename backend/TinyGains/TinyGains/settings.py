@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'planning',
     'diary',
     'payments',
+    'notifications',
 ]
 
 # Our own user model (email login). Must be set before the first migration.
