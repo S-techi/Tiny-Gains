@@ -7,9 +7,7 @@ export const PAGE_TITLES = {
   '/plan': 'Plan',
   '/progress': 'Progress',
   '/diary': 'Diary',
-  
   '/habits': 'My habits',
-  
   '/support': 'Buy me a coffee',
 }
 
@@ -20,7 +18,7 @@ export function titleFor(pathname) {
 
 function TopBar() {
   const { pathname } = useLocation()
-  const { streak } = useAuth() // your real streak, shared from the Today page
+    const { user, streak } = useAuth() // your real streak, shared from the Today page// your real streak, shared from the Today page
   const { theme, toggleTheme } = useTheme()
 
   const today = new Date().toLocaleDateString('en-GB', {
