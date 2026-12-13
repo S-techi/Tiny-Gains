@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom'
+ import { useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useTheme } from '../context/ThemeContext.jsx'
 
@@ -7,7 +7,9 @@ export const PAGE_TITLES = {
   '/plan': 'Plan',
   '/progress': 'Progress',
   '/diary': 'Diary',
+  '/journal': 'Journal',
   '/habits': 'My habits',
+  '/settings': 'Settings',
   '/support': 'Buy me a coffee',
 }
 
@@ -18,7 +20,7 @@ export function titleFor(pathname) {
 
 function TopBar() {
   const { pathname } = useLocation()
-    const { user, streak } = useAuth() // your real streak, shared from the Today page// your real streak, shared from the Today page
+  const { user, streak } = useAuth() // your name and your real streak
   const { theme, toggleTheme } = useTheme()
 
   const today = new Date().toLocaleDateString('en-GB', {
@@ -47,6 +49,12 @@ function TopBar() {
         >
           <i className={`bi ${theme === 'dark' ? 'bi-sun' : 'bi-moon'}`} aria-hidden="true"></i>
         </button>
+        {user?.name && (
+          <span className="tg-topbar-user" title={user.name}>
+            <i className="bi bi-person-circle" aria-hidden="true"></i>
+            <span>{user.name}</span>
+          </span>
+        )}
       </div>
     </header>
   )

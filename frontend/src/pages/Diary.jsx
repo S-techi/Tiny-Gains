@@ -212,17 +212,19 @@ function GlanceSection({ glance }) {
   )
 }
 
-// Tidy what the person typed: no blank lines at the start or end,
+ 
+// ---------- Section 2: One day entry ----------
+
+ 
+    // Tidy what the person typed: no blank lines at the start or end,
 // and at most one blank line between paragraphs
 const tidy = (text) =>
   String(text || '').replace(/\r\n/g, '\n').trim().replace(/(\n[ \t]*){3,}/g, '\n\n')
 
-// ---------- Section 2: One day entry ----------
-
 function DayEntryCard({ day, query }) {
   const { entry, tasks, habits, areaAnswers } = day
   const mood = entry.mood ? MOOD_LABELS[entry.mood] : null
-     const reflectionRows = [
+  const reflectionRows = [
     { label: 'Best part', text: entry.bestPart },
     { label: 'Worst part', text: entry.worstPart },
     { label: 'What I learned', text: entry.learned },
@@ -231,6 +233,7 @@ function DayEntryCard({ day, query }) {
   ]
     .map((row) => ({ ...row, text: tidy(row.text) }))
     .filter((row) => row.text)
+
   const groupedAreas = []
   areaAnswers.forEach((item) => {
     let group = groupedAreas.find((g) => g.areaName === item.areaName)
@@ -366,7 +369,7 @@ function DayEntryCard({ day, query }) {
                 <div key={idx} className="tg-diary-qa">
                   <div className="tg-diary-qa-q">{item.question}</div>
                   <div className="tg-diary-qa-a">
-                    <HighlightText text={item.answer} query={query} />
+                    <HighlightText text={tidy(item.answer)} query={query} />
                   </div>
                 </div>
               ))}
@@ -377,7 +380,6 @@ function DayEntryCard({ day, query }) {
     </article>
   )
 }
-
 // ---------- Section 3: Wins ----------
 
 function WinsSection({ wins, query }) {
