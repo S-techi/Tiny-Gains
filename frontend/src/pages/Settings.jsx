@@ -1,7 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom'
 
-// One link per settings tab. More tabs (Profile, Data) can be added here later.
-const TABS = [{ to: '/settings/reminders', label: 'Reminders', icon: 'bi-bell' }]
+// One link per settings tab. More tabs (Data, for example) can be added here later.
+const TABS = [
+  { to: '/settings/profile', label: 'Profile', icon: 'bi-person' },
+  { to: '/settings/reminders', label: 'Reminders', icon: 'bi-bell' },
+]
 
 function Settings() {
   return (

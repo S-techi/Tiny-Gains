@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import Avatar from '../components/Avatar.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 
 const MAIN_LINKS = [
@@ -9,7 +10,7 @@ const MAIN_LINKS = [
   { to: '/diary', label: 'Diary', icon: 'bi-journal-richtext' },
 ]
 
- const MORE_LINKS = [
+const MORE_LINKS = [
   { to: '/habits', label: 'My habits', icon: 'bi-check2-square' },
   { to: '/settings', label: 'Settings', icon: 'bi-gear' },
 ]
@@ -71,10 +72,13 @@ function Sidebar() {
       <div className="tg-sidebar-bottom">
         <Link to="/support" className="tg-coffee-btn">
           <i className="bi bi-cup-hot" aria-hidden="true"></i>
-                    Buy developer coffee
+          Buy developer coffee
         </Link>
         <div className="tg-sidebar-user">
-          <span className="tg-user-name">{user?.name}</span>
+          <Link to="/settings/profile" className="tg-sidebar-me" title="Your profile">
+            <Avatar user={user} size={28} />
+            <span className="tg-user-name">{user?.name}</span>
+          </Link>
           <button type="button" className="btn tg-logout" onClick={handleLogout}>
             Log out
           </button>

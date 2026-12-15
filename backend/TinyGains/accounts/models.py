@@ -51,6 +51,8 @@ class Profile(models.Model):
     reminder_time = models.TimeField(null=True, blank=True)
     reminder_enabled = models.BooleanField(default=False)
     setup_complete = models.BooleanField(default=False)
+    # The profile picture, kept as a small data URL (a resized JPEG, PNG or WebP)
+    avatar = models.TextField(blank=True, default='')
 
     def __str__(self):
         return f'Profile of {self.user.email}'

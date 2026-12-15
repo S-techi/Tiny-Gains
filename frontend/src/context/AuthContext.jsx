@@ -47,6 +47,7 @@ export function AuthProvider({ children }) {
       loading,
       streak,
       setStreak,
+      updateUser: setUser, // lets the profile page show a change straight away
       async login(credentials) {
         const me = await authApi.login(credentials)
         setUser(me)

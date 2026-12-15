@@ -1,4 +1,5 @@
- import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import Avatar from '../components/Avatar.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useTheme } from '../context/ThemeContext.jsx'
 
@@ -11,6 +12,7 @@ export const PAGE_TITLES = {
   '/habits': 'My habits',
   '/settings': 'Settings',
   '/support': 'Buy developer coffee',
+  '/confirm-email': 'Confirm email',
 }
 
 export function titleFor(pathname) {
@@ -50,10 +52,10 @@ function TopBar() {
           <i className={`bi ${theme === 'dark' ? 'bi-sun' : 'bi-moon'}`} aria-hidden="true"></i>
         </button>
         {user?.name && (
-          <span className="tg-topbar-user" title={user.name}>
-            <i className="bi bi-person-circle" aria-hidden="true"></i>
+          <Link to="/settings/profile" className="tg-topbar-user" title="Your profile">
+            <Avatar user={user} size={32} />
             <span>{user.name}</span>
-          </span>
+          </Link>
         )}
       </div>
     </header>

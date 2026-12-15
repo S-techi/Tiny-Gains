@@ -1,0 +1,92 @@
+/* Profile picture, and the small pieces of the Profile tab */
+
+.tg-avatar {
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.tg-avatar-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tg-primary-soft);
+  color: var(--tg-text);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tg-profile-picture {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tg-profile-picture .tg-avatar {
+  border: 1px solid var(--tg-border);
+}
+
+.tg-profile-buttons {
+  margin-top: 0;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.tg-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 460px;
+}
+
+.tg-profile-form .form-control {
+  min-height: 44px;
+}
+
+.tg-profile-form .tg-set-buttons {
+  margin-top: 0;
+}
+
+.tg-profile-failed {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--tg-skipped);
+  background: var(--tg-skipped-soft);
+  color: var(--tg-text);
+}
+
+.tg-profile-sent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--tg-primary-soft);
+}
+
+/* Your name in the top bar and the sidebar is a link to your profile */
+a.tg-topbar-user,
+a.tg-sidebar-me {
+  color: var(--tg-text);
+  text-decoration: none;
+}
+
+a.tg-topbar-user:hover span:last-child,
+a.tg-sidebar-me:hover .tg-user-name {
+  text-decoration: underline;
+}
+
+.tg-sidebar-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: inherit;
+}
+
+a.tg-sidebar-me {
+  color: inherit;
+}

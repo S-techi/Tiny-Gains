@@ -19,6 +19,7 @@ import './css/support.css'
 import './index.css'
 import './css/habits.css'
 import './css/settings.css'
+import './css/profile.css'
 
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'

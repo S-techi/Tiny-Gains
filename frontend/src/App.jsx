@@ -8,8 +8,9 @@ import Progress from './pages/Progress.jsx'
 import Diary from './pages/Diary.jsx'
 import Support from './pages/Support.jsx'
 import Settings from './pages/Settings.jsx'
+import Profile from './pages/settings/Profile.jsx'
 import Reminders from './pages/settings/Reminders.jsx'
- 
+import ConfirmEmail from './pages/ConfirmEmail.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 import PublicOnlyRoute from './routes/PublicOnlyRoute.jsx'
@@ -34,13 +35,12 @@ function App() {
           <Route path="/diary" element={<Diary />} />
           <Route path="/diary/:month" element={<Diary />} />
           <Route path="/habits" element={<Habits />} />
-                    <Route path="/settings" element={<Settings />}>
-            <Route index element={<Navigate to="reminders" replace />} />
+          <Route path="/settings" element={<Settings />}>
+            <Route index element={<Navigate to="profile" replace />} />
+            <Route path="profile" element={<Profile />} />
             <Route path="reminders" element={<Reminders />} />
           </Route>
-           
-        
-           
+          <Route path="/confirm-email" element={<ConfirmEmail />} />
           <Route path="/support" element={<Support />} />
         </Route>
       </Route>
