@@ -143,9 +143,10 @@ function TodayPlan({ tasks, date, isToday, onChanged }) {
                     type="button"
                     className="tg-chip"
                     disabled={busy}
-                    onClick={() => run(() => carryTask(task.id, choice.to))}
+                    onClick={() => run(() => carryTask(task.id, choice.to === 'tomorrow' && !isToday ? 'next' : choice.to))}
                   >
-                    <i className={`bi ${choice.icon}`} aria-hidden="true"></i> {choice.label}
+                    <i className={`bi ${choice.icon}`} aria-hidden="true"></i>{' '}
+                    {choice.to === 'tomorrow' && !isToday ? 'Next open day' : choice.label}
                   </button>
                 ))}
               </div>

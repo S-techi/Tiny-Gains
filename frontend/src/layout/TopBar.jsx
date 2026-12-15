@@ -10,7 +10,7 @@ export const PAGE_TITLES = {
   '/journal': 'Journal',
   '/habits': 'My habits',
   '/settings': 'Settings',
-  '/support': 'Buy me a coffee',
+  '/support': 'Buy developer coffee',
 }
 
 export function titleFor(pathname) {

@@ -3,7 +3,7 @@ import { DAY_LONG, addDays, shortDate } from '../utils/dates.js'
 
 // The week as seven wide rows, one under the other.
 // Each row shows a short summary. "View my activities" opens the tasks of that day.
-function WeekDays({ week, planStart, today, onAdd, onToggle, onMove, onTime, onDelete, onConfirm }) {
+function WeekDays({ week, planStart, today, onAdd, onToggle, onMove, onTime, onDelete, onConfirm, onCarry, onCarryAll }) {
   const days = DAY_LONG.map((name, index) => ({ name, date: addDays(planStart, index) }))
 
   const [openDays, setOpenDays] = useState(() => days.filter((day) => day.date === today).map((day) => day.date))
@@ -12,6 +12,15 @@ function WeekDays({ week, planStart, today, onAdd, onToggle, onMove, onTime, onD
 
   const locked = week.closed
   const visible = week.tasks.filter((task) => task.status !== 'dropped')
+
+  // Where an unfinished task goes when it is carried over: the day after its own day,
+  // but never a day that has already passed. Past the end of the week it goes to next week.
+  function nextOpenDay(date) {
+    const next = addDays(date, 1)
+    const target = next < today ? today : next
+    const found = days.find((day) => day.date === target)
+    return found ? found.name : 'next week'
+  }
 
   function toggleDay(date) {
     setOpenDays((old) => (old.includes(date) ? old.filter((d) => d !== date) : [...old, date]))
@@ -68,6 +77,7 @@ function WeekDays({ week, planStart, today, onAdd, onToggle, onMove, onTime, onD
           const isToday = date === today
           const isPast = date < today
           const isOpen = openDays.includes(date)
+          const unfinished = week.confirmed && !locked && date <= today ? tasks.filter((task) => task.status === 'planned') : []
           const draft = draftFor(date)
 
           let summary = 'No tasks yet'
@@ -124,6 +134,15 @@ function WeekDays({ week, planStart, today, onAdd, onToggle, onMove, onTime, onD
                     <p className="tg-daynote">
                       Anything you add for this day is marked Added later and does not change your score.
                     </p>
+                  )}
+
+                  {unfinished.length > 1 && (
+                    <div className="tg-carrybar">
+                      <span>{unfinished.length} not finished</span>
+                      <button type="button" className="btn btn-outline-primary" onClick={() => onCarryAll(unfinished)}>
+                        <i className="bi bi-arrow-right-circle" aria-hidden="true"></i> Carry all to {nextOpenDay(date)}
+                      </button>
+                    </div>
                   )}
 
                   {tasks.length > 7 && (
@@ -202,6 +221,16 @@ function WeekDays({ week, planStart, today, onAdd, onToggle, onMove, onTime, onD
 
                             {!locked && !movedOn && (
                               <div className="tg-taskactions">
+                                {week.confirmed && task.status === 'planned' && task.plannedDate <= today && (
+                                  <button
+                                    type="button"
+                                    className="tg-act carry"
+                                    aria-label={`Carry ${task.title} over to ${nextOpenDay(task.plannedDate)}`}
+                                    onClick={() => onCarry(task)}
+                                  >
+                                    <i className="bi bi-arrow-right-circle" aria-hidden="true"></i> Carry to {nextOpenDay(task.plannedDate)}
+                                  </button>
+                                )}
                                 <button
                                   type="button"
                                   className="tg-act"

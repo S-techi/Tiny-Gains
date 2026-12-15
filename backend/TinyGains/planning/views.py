@@ -272,8 +272,8 @@ class CarryTaskView(APIView):
             raise ValidationError({'detail': 'That day has not come yet.'})
 
         choice = request.data.get('to')
-        if choice not in ('tomorrow', 'nextweek', 'delete'):
-            raise ValidationError({'detail': 'Choose tomorrow, next week or delete.'})
+        if choice not in ('tomorrow', 'next', 'nextweek', 'delete'):
+            raise ValidationError({'detail': 'Choose tomorrow, next, next week or delete.'})
 
         with transaction.atomic():
             if choice == 'delete':
@@ -282,6 +282,10 @@ class CarryTaskView(APIView):
             else:
                 if choice == 'tomorrow':
                     target = today + timedelta(days=1)
+                elif choice == 'next':
+                    # The day after the task's own day, but never a day that has already gone by.
+                    # So Monday's unfinished task goes to Tuesday, even when you carry it on Tuesday.
+                    target = max(task.planned_date + timedelta(days=1), today)
                 else:
                     target = monday_of(today) + timedelta(days=7 + task.planned_date.weekday())
 

@@ -18,7 +18,7 @@ export default function Support() {
 
   useEffect(() => {
     mounted.current = true
-    document.title = 'Buy me a coffee · Tiny Gains'
+    document.title = 'Buy developer coffee · Tiny Gains'
     getSupportConfig()
       .then((c) => mounted.current && setConfig(c))
       .catch(() => mounted.current && setConfig({ minAmount: 10 }))

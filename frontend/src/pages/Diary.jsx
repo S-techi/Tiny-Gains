@@ -212,7 +212,7 @@ function GlanceSection({ glance }) {
   )
 }
 
- 
+
 // ---------- Section 2: One day entry ----------
 
  

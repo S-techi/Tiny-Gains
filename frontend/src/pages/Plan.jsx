@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { addTask, closeWeek, confirmWeek, deleteTask, getNow, getWeek, updateTask } from '../api/plan.js'
+import { addTask, carryTask, closeWeek, confirmWeek, deleteTask, getNow, getWeek, updateTask } from '../api/plan.js'
 import WeekDays from '../components/WeekDays.jsx'
 import { DAY_SHORT, addDays, shortDate, weekdayIndex } from '../utils/dates.js'
 
@@ -389,6 +389,14 @@ function Plan() {
           onTime={(task, value) => run(() => updateTask(task.id, { plannedTime: value || null }))}
           onDelete={(task) => run(() => deleteTask(task.id))}
           onConfirm={() => run(() => confirmWeek(planStart))}
+          onCarry={(task) => run(() => carryTask(task.id, 'next'))}
+          onCarryAll={(tasks) =>
+            run(async () => {
+              let latest
+              for (const task of tasks) latest = await carryTask(task.id, 'next')
+              return latest
+            })
+          }
         />
       )}
     </>

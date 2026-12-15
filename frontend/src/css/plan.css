@@ -391,3 +391,27 @@
 .tg-quick-row .tg-time {
   max-width: 150px;
 }
+
+/* ---------- Carrying unfinished tasks to the next open day ---------- */
+.tg-carrybar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--tg-plan-soft);
+}
+
+.tg-carrybar .btn {
+  min-height: 44px;
+}
+
+.tg-act.carry {
+  font-weight: 600;
+}
+
+.tg-act.carry i {
+  color: var(--tg-plan);
+}

@@ -71,7 +71,7 @@ function Sidebar() {
       <div className="tg-sidebar-bottom">
         <Link to="/support" className="tg-coffee-btn">
           <i className="bi bi-cup-hot" aria-hidden="true"></i>
-          Buy me a coffee
+                    Buy developer coffee
         </Link>
         <div className="tg-sidebar-user">
           <span className="tg-user-name">{user?.name}</span>
